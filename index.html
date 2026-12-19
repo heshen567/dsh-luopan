@@ -4,288 +4,317 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<title>DSH 萌新上路 · 分层导航插件</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230a1122'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%237d9bff' stroke-width='2'/%3E%3Cpath d='M32 10 L38 32 L32 28 L26 32 Z' fill='%232f5cff'/%3E%3Cpath d='M32 54 L26 32 L32 36 L38 32 Z' fill='%23dbe4f5'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23fff'/%3E%3C/svg%3E">
+<title>罗盘 · DSH 分层导航</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#e7f0e9; --panel:#f4f8f4; --card:#ffffff; --ink:#14261b; --muted:#55705f;
-  --line:#c6dacb; --green:#0e7a4a; --green-d:#0a5c38; --mint:#d9f2e2; --lime:#9fd63f;
-  --amber:#9a4d08; --amber-bg:#fdf0dc; --red:#b42318; --red-bg:#fdecea;
-  --rail:#10251a; --rail-ink:#cfe6d6; --rail-dim:#7fa28c;
-  --shadow:0 14px 36px rgba(16,60,38,.13); --radius:20px;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0b150f;--panel:#0f1e15;--card:#16241b;--ink:#e9f4ec;--muted:#a7bfae;
-  --line:#2a4032;--green:#35c47c;--green-d:#2aa869;--mint:#1b3527;--lime:#a8d94e;
-  --amber:#f2b25c;--amber-bg:#33270f;--red:#ff9a8f;--red-bg:#381a16;
-  --rail:#081209;--rail-ink:#d7ecdd;--rail-dim:#7fa28c;
-  --shadow:0 14px 36px rgba(0,0,0,.45)}
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-  background:var(--bg);color:var(--ink);min-height:100vh;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-button{font:inherit;cursor:pointer;min-height:44px}
-a{color:var(--green);font-weight:700}
-:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-h1:focus,h2:focus{outline:none}
-
-/* ---- 插件面板骨架：左栏是 DSH 左侧菜单的样子，右边是点开后的面板 ---- */
-.shell{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh;max-width:1180px;margin:0 auto}
-.rail{background:var(--rail);color:var(--rail-ink);padding:20px 14px 28px;display:flex;flex-direction:column;gap:4px}
-.rail .railcap{font-size:12px;color:var(--rail-dim);line-height:1.6;margin:2px 8px 12px}
-.rail .railcap b{color:var(--lime)}
-.railitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;background:none;
-  color:var(--rail-ink);border-radius:12px;padding:11px 12px;font-size:15px;font-weight:500}
+:root{color-scheme:light dark;
+--bg:#e9edf4;--panel:#f2f5fa;--card:#fff;--ink:#141a26;--muted:#556176;--line:#d3dbe8;
+--primary:#002fa7;--primary-d:#00247d;--primary-bright:#2f5cff;--tint:#e2eaff;--link:#002fa7;
+--done:#0e7a4a;--done-bg:#e0f2e8;--amber:#8a4b08;--amber-bg:#fdf0dc;--red:#b42318;--red-bg:#fdecea;
+--rail:#0a1122;--rail-ink:#dbe4f5;--rail-dim:#8b98b5;--grad:#0a2470;
+--shadow:0 6px 20px rgba(10,25,60,.07);--radius:14px}
+@media (prefers-color-scheme:dark){:root{
+--bg:#0a0f1c;--panel:#101829;--card:#141e33;--ink:#e8edf7;--muted:#a3aec4;--line:#26334d;
+--primary:#2f5cff;--primary-d:#1e4fd8;--primary-bright:#7d9bff;--tint:#1a2a52;--link:#8fb0ff;
+--done:#35c47c;--done-bg:#123324;--amber:#f2b25c;--amber-bg:#33270f;--red:#ff9a8f;--red-bg:#381a16;
+--rail:#070d1a;--rail-ink:#dbe4f5;--rail-dim:#7e8cab;--grad:#12275e;--shadow:0 6px 20px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 15px/1.65 "Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+background:var(--bg);color:var(--ink);min-height:100vh;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:42px}
+a{color:var(--link);font-weight:700}
+:focus-visible{outline:3px solid var(--primary-bright);outline-offset:2px}
+h1:focus,h2:focus{outline:none}[hidden]{display:none!important}
+/* 骨架：左侧路线导航 + 右侧面板 */
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh;max-width:1240px;margin:0 auto}
+.rail{background:var(--rail);color:var(--rail-ink);padding:18px 12px 24px;display:flex;flex-direction:column;gap:4px}
+.rail .routecap{font-size:12px;color:var(--rail-dim);margin:0 8px 10px;line-height:1.6}
+.brand{display:flex;gap:11px;align-items:center;margin:2px 8px 16px}
+.brand svg{flex:none}
+.brand .bname{font-size:21px;font-weight:900;color:#fff;line-height:1.2;letter-spacing:.14em}
+.brand .bsub{font-size:12px;color:var(--rail-ink);line-height:1.55;margin-top:2px}
+.brand .bsub span{display:block;color:var(--rail-dim)}
+.railitem{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:none;background:none;
+color:var(--rail-ink);border-radius:11px;padding:10px 11px;font-size:14px;font-weight:500}
 .railitem .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--rail-dim);opacity:.55}
-.railitem.dim{color:var(--rail-dim)}
-.railitem.here{background:var(--green);color:#fff;font-weight:900}
-.railitem.here .dot{background:var(--lime);opacity:1}
-.railitem .newtag{margin-left:auto;font-size:11px;font-weight:900;background:var(--lime);color:#14261b;
-  border-radius:999px;padding:2px 8px;flex:none}
-.railsep{border-top:1px solid rgba(255,255,255,.14);margin:16px 4px 10px}
-.rail .routecap{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--rail-dim);margin:0 8px 8px}
 .railitem.route{font-weight:700}
+.railitem.route small{display:block;font-size:11.5px;font-weight:400;color:var(--rail-dim);margin-top:2px;line-height:1.5}
+.railitem.route:hover{background:rgba(255,255,255,.08)}
 .railitem.route.on{background:rgba(255,255,255,.13);color:#fff}
-.railitem.route small{display:block;font-size:12px;font-weight:400;color:var(--rail-dim);margin-top:1px}
+.railitem.route.on .dot{background:var(--primary-bright);opacity:1}
 .railitem.route.on small{color:var(--rail-ink)}
-.main{padding:20px 22px 60px;min-width:0}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.back{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;padding:8px 16px;font-weight:700}
+.railitem .chev{margin-left:auto;flex:none;color:var(--rail-dim);font-size:17px;font-weight:900;line-height:1}
+.railitem.route.on .chev{color:var(--primary-bright)}
+.main{padding:18px 22px 52px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.back{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;font-weight:700;font-size:14px}
 .back[disabled]{opacity:.35;cursor:default}
-.crumb{font-size:13.5px;color:var(--muted);font-weight:700}
-.track{flex:1 1 120px;height:9px;border-radius:99px;background:var(--line);overflow:hidden;min-width:90px}
-.fill{height:100%;background:var(--green);border-radius:99px;transition:width .4s ease}
-@media (prefers-reduced-motion:reduce){.fill{transition:none}.card{animation:none}}
-
-/* ---- 卡片 ---- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  box-shadow:var(--shadow);padding:26px 24px 22px;margin-bottom:16px;animation:in .3s ease}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.crumb{font-size:13px;color:var(--muted);font-weight:700}
+.track{flex:1 1 120px;height:7px;border-radius:99px;background:var(--line);overflow:hidden;min-width:90px}
+.fill{height:100%;background:var(--primary);border-radius:99px;transition:width .35s ease}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+/* 分步进度：已完成为绿色对勾，当前步为克莱因蓝 */
+.steps{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 16px}
+.step{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12.5px}
+.step i{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);
+display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900}
+.step.cur{color:var(--ink);font-weight:900}
+.step.cur i{background:var(--primary);border-color:var(--primary);color:#fff}
+.step.done{color:var(--done)}
+.step.done i{background:var(--done);border-color:var(--done);color:#fff}
+@media(max-width:640px){.step span{display:none}.step.cur span{display:inline}}
+/* 卡片与正文 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+padding:24px 26px 22px;margin-bottom:18px}
 .card.flat{box-shadow:none}
-.kicker{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--green);margin:0 0 8px}
-h1{font-family:"Noto Serif SC",serif;font-size:clamp(26px,5vw,36px);line-height:1.28;margin:0 0 10px;font-weight:900}
-h2{font-size:21px;line-height:1.35;margin:0 0 8px;font-weight:900}
-.lead{font-size:16.5px;line-height:1.68;color:var(--muted);margin:0 0 16px}
+.kicker{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 7px}
+h1{font-size:clamp(22px,2.8vw,27px);line-height:1.35;margin:0 0 10px;font-weight:900}
+h2{font-size:17.5px;line-height:1.4;margin:24px 0 11px;font-weight:900}
+.card>h2:first-child{margin-top:0}
+.lead{font-size:15px;line-height:1.75;color:var(--muted);margin:0 0 16px}
 .lead b,.card p b{color:var(--ink)}
-.card p{font-size:15.5px;line-height:1.7}
-.do{border:1.5px dashed var(--green);border-radius:16px;padding:15px 17px;margin:0 0 14px;font-size:16px;line-height:1.65}
-.do .tag{display:inline-block;background:var(--green);color:#fff;font-size:12px;font-weight:900;
-  border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:2px}
-.verify{background:var(--amber-bg);border-radius:16px;padding:13px 17px;margin:0 0 14px;font-size:15.5px;line-height:1.6}
+.card p{font-size:15px;line-height:1.75}
+.do{border:1.5px solid var(--primary);border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:15px;line-height:1.7}
+.do .tag{display:inline-block;background:var(--primary);color:#fff;font-size:12px;font-weight:900;border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:2px}
+.verify{background:var(--amber-bg);border-radius:14px;padding:13px 16px;margin:0 0 14px;font-size:14.5px;line-height:1.7}
 .verify b{color:var(--amber)}
-.pit{background:var(--red-bg);border-radius:16px;padding:13px 17px;margin:0 0 14px;font-size:15px;line-height:1.65}
+.pit{background:var(--red-bg);border-radius:14px;padding:13px 16px;margin:0 0 14px;font-size:14.5px;line-height:1.7}
 .pit b{color:var(--red)}
-.note{background:var(--mint);border-radius:16px;padding:13px 17px;margin:0 0 14px;font-size:15px;line-height:1.65}
-.copybox{display:flex;gap:10px;align-items:stretch;margin:0 0 8px}
-.copybox code{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;
-  padding:14px 16px;font-family:"JetBrains Mono","Noto Sans SC",monospace;font-size:14.5px;line-height:1.65;word-break:break-all}
-.copybox code.plain{font-family:inherit;font-size:15.5px}
-.copybtn{flex:none;border:none;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:900;padding:0 18px}
-.hint{font-size:13.5px;color:var(--muted);margin:0 0 14px;line-height:1.6}
-.extlink{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--green);
-  border-radius:14px;padding:11px 18px;text-decoration:none;margin:0 8px 14px 0;background:var(--card)}
-.big{display:block;width:100%;border:none;border-radius:16px;background:var(--green);color:#fff;
-  font-size:18px;font-weight:900;padding:16px 20px;margin-top:6px}
-.big:active{background:var(--green-d)}
-.oneclick{display:block;width:100%;border:none;border-radius:18px;background:var(--green);color:#fff;
-  padding:18px 20px;margin:0 0 10px;text-align:center;box-shadow:0 10px 24px rgba(14,122,74,.28)}
-.oneclick:active{background:var(--green-d)}
-.oneclick .ot{display:block;font-size:21px;font-weight:900;line-height:1.3}
-.oneclick .od{display:block;font-size:13.5px;font-weight:500;opacity:.92;margin-top:4px;line-height:1.55}
-.ocsteps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.ocsteps span{flex:1 1 140px;background:var(--mint);border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.55}
-.ocsteps b{color:var(--green-d)}
-@media (prefers-color-scheme:dark){.ocsteps b{color:var(--green)}}
-.ghost{display:block;width:100%;border:none;background:none;color:var(--muted);font-weight:700;padding:12px 10px 2px;font-size:15px}
-
-/* 选择行 / 入口行 */
-.choices{display:grid;gap:11px;margin:0 0 6px}
-.choice{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:16px;padding:16px 18px;width:100%;position:relative}
-.choice:hover{border-color:var(--green)}
-.choice.rec{border-color:var(--green);background:var(--mint)}
-.choice .t{font-size:18px;font-weight:900;display:block;margin-bottom:3px;padding-right:74px}
-.choice .d{font-size:14.5px;color:var(--muted);line-height:1.55;display:block}
-.choice .go{color:var(--green);font-weight:900;font-size:14px}
-.rectag{position:absolute;top:14px;right:14px;background:var(--green);color:#fff;font-size:12px;
-  font-weight:900;border-radius:999px;padding:3px 10px}
-.rows{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 14px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:0 0 14px;font-size:14.5px;line-height:1.7}
+.copybox{display:flex;gap:10px;align-items:stretch;margin:0 0 10px}
+.copybox code{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+padding:12px 14px;font-family:"JetBrains Mono","Noto Sans SC",monospace;font-size:13.5px;line-height:1.65;word-break:break-all}
+.copybox code.plain{font-family:inherit;font-size:15px}
+.copybtn{flex:none;border:none;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:900;padding:0 16px;font-size:14.5px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.65}
+.extlink{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--primary);color:var(--link);
+border-radius:12px;padding:10px 16px;text-decoration:none;margin:0 8px 14px 0;background:var(--card);font-size:14.5px}
+.big{display:block;width:100%;border:none;border-radius:14px;background:var(--primary);color:#fff;
+font-size:16px;font-weight:900;padding:14px 18px;margin-top:8px}
+.big:active{background:var(--primary-d)}
+.oneclick{display:block;width:100%;border:none;border-radius:16px;background:var(--primary);color:#fff;
+padding:16px 18px;margin:0 0 12px;text-align:center}
+.oneclick:active{background:var(--primary-d)}
+.oneclick .ot{display:block;font-size:18px;font-weight:900;line-height:1.3}
+.oneclick .od{display:block;font-size:13.5px;font-weight:500;opacity:.94;margin-top:5px;line-height:1.6}
+.ocsteps{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+.ocsteps span{flex:1 1 140px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.6}
+.ocsteps b{color:var(--link)}
+.ghost{display:block;width:100%;border:none;background:none;color:var(--muted);font-weight:700;padding:11px 10px 2px;font-size:14.5px}
+/* 选择与入口行 */
+.choices{display:grid;gap:12px;margin:0 0 4px}
+.choice{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:16px 18px;width:100%;position:relative}
+.choice:hover{border-color:var(--primary)}
+.choice.selected{border-color:var(--primary);background:var(--tint)}
+.choice.selected::after{content:"✓ 已选择";position:absolute;top:14px;right:14px;color:var(--done);font-size:12.5px;font-weight:900}
+.choice .t{font-size:16.5px;font-weight:900;display:block;margin-bottom:4px;padding-right:76px}
+.choice .d{font-size:14px;color:var(--muted);line-height:1.65;display:block}
+.choice .go{color:var(--link);font-weight:900;font-size:13.5px;display:inline-block;margin-top:6px}
+.rows{display:grid;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 14px}
 .row{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:none;background:var(--card);
-  color:var(--ink);padding:16px 18px;border-bottom:1px solid var(--line)}
+color:var(--ink);padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
 .row:last-child{border-bottom:none}
-.row:hover{background:var(--panel)}
-.row .rt{font-size:16.5px;font-weight:900;display:block}
-.row .rd{font-size:13.5px;color:var(--muted);line-height:1.55;display:block;margin-top:2px}
-.row .arrow{margin-left:auto;flex:none;color:var(--green);font-weight:900;font-size:18px}
-.row .meta{flex:none;text-align:right;font-size:13px;color:var(--muted);line-height:1.5}
-.row .meta b{color:var(--ink);font-size:15px}
-
-/* 标注与清单 */
-.badge{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px;white-space:nowrap}
-.badge.ok{background:var(--mint);color:var(--green-d)}
+button.row:hover{background:var(--panel)}
+.row .rt{font-size:15.5px;font-weight:900;display:block;line-height:1.45}
+.row .rd{font-size:13.5px;color:var(--muted);line-height:1.6;display:block;margin-top:3px}
+.row .arrow{margin-left:auto;flex:none;color:var(--link);font-weight:900;font-size:16px}
+.row .meta{flex:none;text-align:right;font-size:12.5px;color:var(--muted);line-height:1.55}
+.row .meta b{color:var(--ink);font-size:14px}
+/* 标注与清单：绿色仅表示低风险/已完成 */
+.badge{display:inline-block;font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.badge.ok{background:var(--done-bg);color:var(--done)}
 .badge.warn{background:var(--amber-bg);color:var(--amber)}
 .badge.bad{background:var(--red-bg);color:var(--red)}
 .badge.grey{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
-@media (prefers-color-scheme:dark){.badge.ok{color:var(--green)}}
-.safe{display:grid;gap:10px;margin:0 0 14px}
-.safe>div{border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:15px;line-height:1.65}
-.safe b{display:block;font-size:15.5px;margin-bottom:2px}
-.plist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:9px}
-.plist li{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:15px;line-height:1.6}
+.safe{display:grid;gap:12px;margin:0 0 14px}
+.safe>div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.7}
+.safe b{display:block;font-size:15px;margin-bottom:3px}
+.plist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.plist li{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:14.5px;line-height:1.65}
 .plist li .pn{font-weight:900;display:block}
-.plist li .pd{color:var(--muted);font-size:13.5px;display:block}
+.plist li .pd{color:var(--muted);font-size:13px;display:block;line-height:1.6;margin-top:2px}
 .plist li .side{margin-left:auto;flex:none;text-align:right}
-.minicopy{border:none;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:900;
-  font-size:13.5px;padding:9px 14px;min-height:40px;margin-top:7px;white-space:nowrap}
-.groupcap{font-size:15px;font-weight:900;margin:18px 0 9px;color:var(--ink)}
-.groupcap:first-of-type{margin-top:4px}
-.groupcap span{font-weight:400;color:var(--muted);font-size:13.5px;margin-left:8px}
-.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.minicopy{border:none;border-radius:9px;background:var(--ink);color:var(--bg);font-weight:900;font-size:13px;padding:8px 12px;min-height:38px;margin-top:7px;white-space:nowrap}
+.groupcap{font-size:15.5px;font-weight:900;margin:24px 0 11px}
+.groupcap:first-of-type{margin-top:2px}
+.groupcap span{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
 .kv div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.kv .k{font-size:12.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:3px}
-.kv .v{font-size:16px;font-weight:900;line-height:1.45;display:block}
-details{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
-summary{cursor:pointer;font-weight:800;padding:10px 2px;min-height:44px;display:flex;align-items:center;color:var(--muted)}
-details ul{margin:2px 0 10px;padding-left:20px;line-height:1.75;font-size:15px;color:var(--muted)}
-details li b{color:var(--ink)}
-.providers{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:0 0 8px}
-.prov{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:15px 17px;width:100%}
-.prov:hover{border-color:var(--green)}
-.prov .t{font-size:17px;font-weight:900;display:block}
-.prov .u{font-size:12.5px;color:var(--green);font-weight:700;display:block;margin:3px 0 6px;word-break:break-all;font-family:"JetBrains Mono",monospace}
-.prov .d{font-size:13.5px;color:var(--muted);line-height:1.55;display:block}
-.art{background:var(--mint);border-radius:16px;padding:10px;display:flex;justify-content:center;margin:0 0 16px}
-.art svg{width:min(240px,76%);height:auto}
-
-/* 左侧菜单示意 */
-.mock{display:grid;grid-template-columns:190px minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 14px}
-.mockside{background:var(--rail);color:var(--rail-ink);padding:14px 10px;display:grid;gap:3px;align-content:start}
-.mockside span{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;font-size:14px}
-.mockside span i{width:7px;height:7px;border-radius:50%;background:var(--rail-dim);flex:none}
-.mockside span.on{background:var(--green);color:#fff;font-weight:900}
-.mockside span.on i{background:var(--lime)}
-.mockmain{background:var(--panel);padding:18px;font-size:14.5px;line-height:1.65;color:var(--muted)}
-.mockmain b{color:var(--ink);font-size:16px;display:block;margin-bottom:4px}
-
-/* 表单占位 */
-.field{margin:0 0 13px}
+.kv .k{font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:3px}
+.kv .v{font-size:15px;font-weight:900;line-height:1.5;display:block}
+.providers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 4px}
+.prov{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:16px 18px;width:100%}
+.prov:hover{border-color:var(--primary)}
+.prov .t{font-size:16px;font-weight:900;display:block;line-height:1.4}
+.prov .u{font-size:12px;color:var(--link);font-weight:700;display:block;margin:4px 0 7px;word-break:break-all;font-family:"JetBrains Mono",monospace}
+.prov .d{font-size:13.5px;color:var(--muted);line-height:1.65;display:block}
+.art{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;justify-content:center;margin:0 0 16px}
+.art svg{width:min(184px,62%);height:auto}
+/* 分层折叠：第一层结论，第二层详情 */
+.fold{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:0 0 14px;padding:0 16px}
+.fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+cursor:pointer;font-weight:900;color:var(--ink);font-size:14.5px;line-height:1.5;padding:13px 2px;min-height:50px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"▾";flex:none;display:grid;place-items:center;width:28px;height:28px;
+border-radius:50%;background:var(--tint);color:var(--link);font-size:15px;font-weight:900}
+.fold[open]>summary::after{content:"▴"}
+.fold[open]{padding-bottom:14px}
+.foldbody{padding-top:2px}
+.foldbody>.rows,.foldbody>.providers,.foldbody>.safe,.foldbody>.plist{margin-bottom:2px}
+.foldbody>p{margin:0 0 10px}
+.foldbody>p:last-child,.foldbody>.hint:last-child{margin-bottom:0}
+.fold ul{margin:2px 0 4px;padding-left:20px;line-height:1.75;font-size:14.5px;color:var(--muted)}
+.fold li{margin-bottom:6px}
+.fold li b{color:var(--ink)}
+.card.flat>.fold{margin-bottom:0}
+.fold .fold{background:var(--card)}
+/* 筛选 */
+.fchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.fchips .flabel{font-size:13px;color:var(--muted);font-weight:700}
+.fchip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+padding:7px 14px;font-weight:700;font-size:13.5px;min-height:38px}
+.fchip:hover{border-color:var(--primary)}
+.fchip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+/* 桌面端填写密钥路径 */
+.keypath{border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.keypath .kp-title{font-size:15px;font-weight:900;margin:0;line-height:1.45}
+.keypath .kp-title span{font-weight:700;color:var(--muted);font-size:12.5px;margin-left:6px}
+.kp-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:11px}
+.kp-flow.kp-flow3{grid-template-columns:repeat(3,1fr)}
+.kp-step{background:var(--card);border:1.5px solid var(--line);border-radius:11px;padding:10px 11px;font-size:13px;font-weight:800;line-height:1.5}
+.kp-step .kp-n{display:inline-block;background:var(--primary);color:#fff;border-radius:50%;width:18px;height:18px;
+line-height:18px;text-align:center;font-size:11px;font-weight:900;margin-right:5px;vertical-align:-3px}
+.kp-step.hot{border-color:var(--primary);background:var(--tint)}
+.kp-arrow{display:none}
+.keypath .fold{background:var(--card);margin:11px 0 0}
+.kp-pathdetail{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 4px}
+.kp-branches{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.kp-branch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.kp-branch b{color:var(--ink);display:block;font-size:14px;margin-bottom:3px}
+.kp-branch.on{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.kp-branch .ui{color:var(--ink);font-weight:800}
+.greendot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1db954;margin:0 3px;vertical-align:1px}
+.kp-foot{font-size:13px;line-height:1.7;margin:12px 0 0;color:var(--muted)}
+.kp-foot b{color:var(--ink)}
+.shot{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:16px;
+background:var(--panel);padding:12px 16px 12px 12px;margin:0 0 14px}
+.shot img{flex:none;width:212px;max-width:46%;height:auto;border-radius:10px;display:block}
+.shot figcaption{font-size:14px;line-height:1.7;color:var(--muted);min-width:0}
+.shot figcaption b{color:var(--ink);font-size:15px;display:block;margin-bottom:3px}
+/* 表单 */
+.field{margin:0 0 14px}
 .field label{display:block;font-size:14px;font-weight:900;margin-bottom:6px}
-.field .sub{font-size:12.5px;color:var(--muted);font-weight:400;margin-left:6px}
+.field .sub{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
 .field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;
-  background:var(--panel);color:var(--ink);font:inherit;font-size:15px;padding:12px 14px;min-height:48px}
+background:var(--panel);color:var(--ink);font:inherit;font-size:15px;padding:11px 13px;min-height:46px}
 .field textarea{min-height:84px;resize:vertical;line-height:1.6}
 .outbox{white-space:pre-wrap;word-break:break-word;background:var(--panel);border:1px solid var(--line);
-  border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.7;margin:0 0 10px}
-/* 勾选清单（资深发布表单：权限与模型） */
-.pickcap{font-size:13.5px;font-weight:900;color:var(--muted);margin:14px 0 7px}
-.pickcap:first-of-type{margin-top:2px}
-.pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.7;margin:0 0 10px}
+.pickcap{font-size:13px;font-weight:900;color:var(--muted);margin:14px 0 7px}
+.pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:9px}
 .pick{display:flex;gap:9px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;
-  padding:10px 12px;cursor:pointer;background:var(--card);font-size:14.5px;line-height:1.45}
-.pick:hover{border-color:var(--green)}
-.pick input{flex:none;width:19px;height:19px;margin-top:2px;accent-color:var(--green);cursor:pointer}
-.field .pick input{width:19px;height:19px;min-height:0;padding:0;border:none;background:none}
+padding:10px 12px;cursor:pointer;background:var(--card);font-size:14px;line-height:1.5}
+.pick:hover{border-color:var(--primary)}
+.pick input{flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--primary);cursor:pointer}
+.field .pick input{width:18px;height:18px;min-height:0;padding:0;border:none;background:none}
 .field label.pick{display:flex;margin-bottom:0}
 .pick>span{flex:1;min-width:0}
 .pick b{font-weight:700;display:block}
-.pick small{display:block;color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:1px}
-.pick:has(input:checked){border-color:var(--green);background:var(--mint)}
+.pick small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:1px}
+.pick:has(input:checked){border-color:var(--primary);background:var(--tint)}
 .pick .lv{flex:none;margin-left:auto;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px;white-space:nowrap}
-.pick .lv1{background:var(--mint);color:var(--green-d)}
+.pick .lv1{background:var(--done-bg);color:var(--done)}
 .pick .lv2{background:var(--amber-bg);color:var(--amber)}
 .pick .lv3{background:var(--red-bg);color:var(--red)}
-@media (prefers-color-scheme:dark){.pick .lv1{color:var(--green)}}
 .picksummary{margin:12px 0 0}
-@media(max-width:560px){.pickgrid{grid-template-columns:1fr}}
-/* 资深表单简化：权限先选大类再选小类；模型搜索加选成标签 */
 .fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fieldrow .field{margin-bottom:13px}
-@media(max-width:560px){.fieldrow{grid-template-columns:1fr;gap:0}}
+.fieldrow .field{margin-bottom:14px}
 .catchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
 .catchip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
-  padding:9px 16px;font-weight:900;font-size:15px;min-height:44px}
-.catchip:hover{border-color:var(--green)}
-.catchip.on{background:var(--green);border-color:var(--green);color:#fff}
+padding:8px 15px;font-weight:900;font-size:14.5px;min-height:40px}
+.catchip:hover{border-color:var(--primary)}
+.catchip.on{background:var(--primary);border-color:var(--primary);color:#fff}
 .catchip .catcount{font-size:12px;font-weight:700;opacity:.85;margin-left:6px}
-.permhint{font-size:13.5px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+.permhint{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.6}
 .permpanel{margin-top:6px}
-.permpanel .pickcap{margin-top:10px}
 .quickchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 10px}
 .quickchips .qlabel{font-size:13px;color:var(--muted);font-weight:700}
 .quickchip{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;
-  padding:7px 14px;font-weight:700;font-size:14px;min-height:40px}
-.quickchip:hover{border-color:var(--green)}
+padding:7px 14px;font-weight:700;font-size:13.5px;min-height:38px}
+.quickchip:hover{border-color:var(--primary)}
 .searchwrap{position:relative}
-.modelresults{border:1.5px solid var(--green);border-radius:12px;overflow:hidden;margin-top:8px;background:var(--card)}
-.modelresults[hidden]{display:none}
+.modelresults{border:1.5px solid var(--primary);border-radius:12px;overflow:hidden;margin-top:8px;background:var(--card)}
 .resultbtn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:none;background:var(--card);
-  color:var(--ink);padding:11px 14px;border-bottom:1px solid var(--line);font-size:14.5px;min-height:48px}
+color:var(--ink);padding:11px 14px;border-bottom:1px solid var(--line);font-size:14.5px;min-height:48px}
 .resultbtn:last-child{border-bottom:none}
-.resultbtn:hover{background:var(--mint)}
+.resultbtn:hover{background:var(--tint)}
 .resultbtn b{font-weight:900}
 .resultbtn small{color:var(--muted);display:block;font-size:12.5px;margin-top:1px}
-.resultbtn .add{margin-left:auto;flex:none;color:var(--green);font-weight:900}
+.resultbtn .add{margin-left:auto;flex:none;color:var(--link);font-weight:900}
 .resultbtn.custom{color:var(--muted)}
 .taglist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .taglist:empty{margin-top:0}
-.mtag{display:inline-flex;align-items:center;gap:7px;background:var(--mint);border:1.5px solid var(--green);
-  color:var(--ink);border-radius:999px;padding:6px 8px 6px 14px;font-size:14px;font-weight:700}
-.mtag button{border:none;background:var(--green);color:#fff;border-radius:50%;width:24px;height:24px;
-  min-height:24px;padding:0;font-size:14px;line-height:1;font-weight:900;flex:none}
-
-/* 结业卡 */
-.grad{background:var(--green-d);color:#fff;border-radius:var(--radius);padding:28px 26px;box-shadow:var(--shadow);margin-bottom:16px}
-.grad .kicker{color:var(--lime)}
+.mtag{display:inline-flex;align-items:center;gap:7px;background:var(--tint);border:1.5px solid var(--primary);
+color:var(--ink);border-radius:999px;padding:6px 8px 6px 14px;font-size:14px;font-weight:700}
+.mtag button{border:none;background:var(--primary);color:#fff;border-radius:50%;width:24px;height:24px;
+min-height:24px;padding:0;font-size:14px;line-height:1;font-weight:900;flex:none}
+.formprog{font-size:13px;color:var(--muted);margin:0 0 14px}
+.formprog b{color:var(--link)}
+/* 完成记录 */
+.grad{background:var(--grad);color:#fff;border-radius:18px;padding:24px 26px;box-shadow:var(--shadow);margin-bottom:18px}
+.grad .kicker{color:#b9c9f2}
 .grad h1{color:#fff}
-.grad ul{list-style:none;margin:16px 0 6px;padding:0;display:grid;gap:10px;font-size:16px}
+.grad ul{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:10px;font-size:15.5px}
 .grad li{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
 .grad li svg{flex:none;margin-top:2px}
-.grad .date{opacity:.85;font-size:14px;margin-top:14px}
-.foot{color:var(--muted);font-size:13px;line-height:1.7;margin:20px 4px 0}
-.restart{border:none;background:none;color:var(--muted);font-weight:700;text-decoration:underline;padding:8px 0;min-height:44px}
-
+.grad .date{opacity:.85;font-size:13.5px;margin-top:14px}
+.foot{color:var(--muted);font-size:13px;line-height:1.7;margin:18px 4px 0}
+.restart{border:none;background:none;color:var(--muted);font-weight:700;text-decoration:underline;padding:8px 0;min-height:42px}
+@media(min-width:1024px){
+.choices{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.providers{grid-template-columns:repeat(3,1fr)}
+.plist{grid-template-columns:1fr 1fr}
+.safe{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
 @media(max-width:820px){
-  .shell{grid-template-columns:1fr}
-  .rail{flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px 14px 12px;gap:6px}
-  .rail .railcap{flex:1 1 100%;margin:0 2px 6px}
-  .railitem{width:auto;padding:9px 12px;font-size:14px}
-  .railitem .newtag{margin-left:6px}
-  .railsep{display:none}
-  .rail .routecap{flex:1 1 100%;margin:8px 2px 2px}
-  .railitem.route small{display:none}
-  .main{padding:16px 14px 52px}
-  .card{padding:22px 18px 18px}
-  .kv{grid-template-columns:1fr}
-  .providers{grid-template-columns:1fr}
-  .mock{grid-template-columns:1fr}
-  .copybox{flex-direction:column}
-  .copybtn{padding:13px 18px}
-  .row{flex-wrap:wrap}
-  .row .meta{text-align:left}
-}
+.shell{grid-template-columns:1fr}
+.rail{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 12px 10px;gap:5px}
+.rail .routecap{flex:1 1 100%;margin:0 2px 4px}
+.brand{flex:1 1 100%;margin:0 2px 8px}
+.railitem{width:auto;padding:8px 11px;font-size:13.5px}
+.railitem.route small{display:none}
+.main{padding:14px 14px 48px}
+.card{padding:20px 18px 18px;margin-bottom:16px}
+h1{font-size:23px}
+.providers{grid-template-columns:1fr}
+.copybox{flex-direction:column}
+.copybtn{padding:12px 16px}
+.row{flex-wrap:wrap}
+.row .meta{text-align:left}
+.shot{flex-direction:column;align-items:flex-start;padding:12px}
+.shot img{width:min(300px,100%);max-width:100%}}
+@media(max-width:640px){
+.kp-flow{grid-template-columns:1fr 1fr}
+.kp-flow.kp-flow3{grid-template-columns:repeat(3,1fr)}
+.kp-flow.kp-flow3 .kp-step{padding:9px 8px;font-size:12.5px}
+.kp-branches{grid-template-columns:1fr}
+.fold{padding:0 13px}
+.pickgrid{grid-template-columns:1fr}
+.fieldrow{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
 <div class="shell">
-  <nav class="rail" aria-label="DSH 左侧菜单示意与路线导航">
-    <p class="railcap">这是 <b>DSH 左侧菜单</b>的样子。装好本插件后，菜单里会多出下面高亮的这一行，点开就是这个面板。</p>
-    <span class="railitem dim"><span class="dot"></span>插件</span>
-    <span class="railitem dim"><span class="dot"></span>自动化任务</span>
-    <button class="railitem here" type="button" data-nav="home"><span class="dot"></span>萌新上路<span class="newtag">装完多这一行</span></button>
-    <span class="railitem dim"><span class="dot"></span>更多</span>
-    <div class="railsep"></div>
-    <p class="routecap">面板里的路线</p>
-    <button class="railitem route" type="button" data-nav="home"><span class="dot"></span><span>首页<small>一句话安装 · 分流</small></span></button>
-    <button class="railitem route" type="button" data-nav="friend"><span class="dot"></span><span>萌新路线<small>一步一张卡 · 跑通第一个任务</small></span></button>
-    <button class="railitem route" type="button" data-nav="beginner"><span class="dot"></span><span>入门路线<small>一键配置 · 模型自选 · 省钱</small></span></button>
-    <button class="railitem route" type="button" data-nav="advanced"><span class="dot"></span><span>资深路线<small>晒配置 · 安全评分</small></span></button>
-    <button class="railitem route" type="button" data-nav="store"><span class="dot"></span><span>插件清单<small>内置精选 · 不用跳转</small></span></button>
+  <nav class="rail" aria-label="罗盘路线导航">
+    <div class="brand"><svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="rgba(255,255,255,.06)"/><circle cx="32" cy="32" r="26" fill="none" stroke="#7d9bff" stroke-width="2"/><path d="M32 4v6M32 54v6M4 32h6M54 32h6" stroke="#8b98b5" stroke-width="2.4" stroke-linecap="round"/><path d="M32 11 L38.5 32 L32 27.5 L25.5 32 Z" fill="#2f5cff"/><path d="M32 53 L25.5 32 L32 36.5 L38.5 32 Z" fill="#dbe4f5"/><circle cx="32" cy="32" r="3.6" fill="#fff"/></svg><div><div class="bname">罗盘</div><div class="bsub">DSH 分层导航<span>新人 · 入门 · 资深三层路线</span></div></div></div>
+    <button class="railitem route" type="button" data-nav="home"><span class="dot"></span><span>首页<small>指令安装 · 分流</small></span><span class="chev" aria-hidden="true">›</span></button>
+    <button class="railitem route" type="button" data-nav="friend"><span class="dot"></span><span>新人路线<small>分步引导 · 完成首个任务</small></span><span class="chev" aria-hidden="true">›</span></button>
+    <button class="railitem route" type="button" data-nav="beginner"><span class="dot"></span><span>入门路线<small>套用配置 · 模型自选 · 控制费用</small></span><span class="chev" aria-hidden="true">›</span></button>
+    <button class="railitem route" type="button" data-nav="advanced"><span class="dot"></span><span>资深路线<small>发布配置 · 安全评分</small></span><span class="chev" aria-hidden="true">›</span></button>
+    <button class="railitem route" type="button" data-nav="store"><span class="dot"></span><span>插件清单<small>内置清单 · 无需跳转</small></span><span class="chev" aria-hidden="true">›</span></button>
   </nav>
   <div class="main">
     <div class="top">
@@ -293,99 +322,100 @@ details li b{color:var(--ink)}
       <span class="crumb" id="crumb"></span>
       <div class="track" id="track" role="progressbar" aria-label="本段进度" aria-valuemin="0" aria-valuemax="100" hidden><div class="fill" id="fill" style="width:4%"></div></div>
     </div>
+    <div class="steps" id="steps" hidden></div>
     <main id="app" aria-live="polite"></main>
-    <p class="foot">一步一张卡：每张卡一句话、一个动作、一个按钮。复制的话直接发给你的 DSH，让它动手，你只负责确认。<br>
-    <button class="restart" id="restartBtn" type="button">回到首页</button></p>
+    <p class="foot">每一步只包含一个操作和一个确认按钮。复制的指令可直接发送给 DSH 执行，执行前由你确认。<br>
+    <button class="restart" id="restartBtn" type="button">返回首页</button></p>
   </div>
 </div>
 <script>
 "use strict";
 /* 状态只记在本次打开期间，不存任何东西 */
-var S={screen:"home",pack:null,task:null,provider:null,apiStep:0,history:[],helpOpen:false,path:null,apiFromFriend:false};
+var S={screen:"home",pack:null,task:null,provider:null,apiStep:0,history:[],helpOpen:false,path:null,apiFromFriend:false,sel:null};
 
-var INSTALL_SAY="请帮我安装这个 DSH 分层导航插件：<仓库地址待定>。装好后告诉我，左侧菜单里有没有多出一行「萌新上路」。";
-var INSTALL_CMD="dsh plugin install <仓库地址待定>";
+var INSTALL_SAY="请安装 DSH 插件「罗盘」：https://github.com/heshen567/dsh-mengxin-shanglu。安装完成后，请告知左侧菜单是否已出现「罗盘」。";
+var INSTALL_CMD="dsh plugin install https://github.com/heshen567/dsh-mengxin-shanglu";
 
 /* 配置模板：清单是占位示例，仓库与具体插件定下来后逐项替换为真实插件名 */
 var PACKS={
   code:{name:"写代码",scene:"改 bug、补测试、读陌生仓库",
-    desc:"给已经在用 DSH 写代码、但插件东拼西凑的人。抄的是插件清单和设置，模型用你自己的，整套一键配好，权限边界一次说清。",
-    settings:"先读懂仓库再动手、Git 写入需你确认、改完自动跑相关测试",
+    desc:"给已经在用 DSH 写代码、但插件尚未系统配置的人。套用的是插件清单和设置，模型用你自己的，整套一次配置完成，权限边界一次说清。",
+    settings:"先理解仓库再修改、Git 写入需确认、修改后自动运行相关测试",
     authorModel:"DeepSeek 或智谱 GLM 这类编码向模型",
-    modelWhy:"读仓库、改代码时跟得上上下文，价格也压得住。你手头已有顺手的编码模型，接着用完全没问题，不用为这套配置换饭卡。",
+    modelWhy:"读仓库、改代码时跟得上上下文，价格也压得住。你手头已有熟悉的编码模型，接着用完全没问题，不用为这套配置换API 密钥。",
     costRange:"约 ¥0–80 / 月",
-    costs:[["用便宜 / 免费模型","约 ¥0–30 / 月","日常改小 bug、补测试够用"],
-           ["用强模型","约 ¥30–80 / 月","难活才切强模型，别全程开着"]],
+    costs:[["用经济型 / 免费模型","约 ¥0–30 / 月","日常修改小 bug、补充测试足够"],
+           ["用高性能模型","约 ¥30–80 / 月","复杂任务再切换高性能模型，不要全程启用"]],
     plugins:[
-      {n:"代码检索类插件",d:"先读懂仓库结构再动手，少瞎改",perm:"只读工作区",level:"ok",label:"低风险"},
-      {n:"Git 辅助类插件",d:"看 diff、写提交说明、查历史",perm:"读仓库 · 写需确认",level:"warn",label:"看权限"},
-      {n:"测试运行类插件",d:"改完自动跑相关测试并汇报",perm:"执行本地命令",level:"warn",label:"看权限"},
-      {n:"报错解释类插件",d:"把报错翻成人话并给修法",perm:"只读你贴的文字",level:"ok",label:"低风险"}],
-    say:"请一键配置「写代码」这套：帮我装好代码检索、Git 辅助、测试运行、报错解释这几类插件，并按这套的推荐把相关设置配好（先读懂仓库再动手、Git 写入需我确认、改完自动跑相关测试）。不要改动我现有的模型和 API Key，模型继续用我自己的。装之前先列出每个插件的名字、来源和要的权限；如果有插件只支持特定模型，单独告诉我原因。等我确认再装，全程不用我打开任何外部网站，你自己下载装好。"},
+      {n:"代码检索类插件",d:"先理解仓库结构再修改，减少误改",perm:"仅读工作区",level:"ok",label:"低风险"},
+      {n:"Git 辅助类插件",d:"查看 diff、编写提交说明、查询历史",perm:"读仓库 · 写需确认",level:"warn",label:"看权限"},
+      {n:"测试运行类插件",d:"修改后自动运行相关测试并汇报",perm:"执行本地命令",level:"warn",label:"看权限"},
+      {n:"报错解释类插件",d:"将报错解释为通俗说明并给出修复方法",perm:"仅读你粘贴的文字",level:"ok",label:"低风险"}],
+    say:"请一次性配置「写代码」这套：请安装代码检索、Git 辅助、测试运行、报错解释这几类插件，并按这套的推荐把相关设置配好（先读懂仓库再执行、Git 写入需我确认、改完自动跑相关测试）。不要改动我现有的模型与 API 密钥，模型继续使用我自己的。装之前先列出每个插件的名字、来源和所需权限；如果有插件只支持特定模型，单独告诉我原因。等我确认再装，全程不用我打开任何外部网站，你自己下载装好。"},
   write:{name:"写文章",scene:"列提纲、改稿、查出处",
-    desc:"给写公众号、报告、论文初稿的人。抄的是插件清单和设置，模型用你自己的。重点是改得顺、查得准，不乱编。",
-    settings:"改稿不改原意、论点附出处、导出前先确认文件夹",
-    authorModel:"Kimi 或通义这类改长文顺手的模型",
-    modelWhy:"改长稿时语气稳、上下文长。你平时写作用哪个顺手就用哪个，不用为这套配置换模型。",
+    desc:"给写公众号、报告、论文初稿的人。套用的是插件清单和设置，模型用你自己的。重点是改得顺、查得准，不乱编。",
+    settings:"修改不改变原意、论点附出处、导出前先确认文件夹",
+    authorModel:"Kimi 或通义这类改长文熟悉的模型",
+    modelWhy:"修改长稿时语气稳定、上下文较长。日常写作使用熟悉的模型即可，无需为此配置更换模型。",
     costRange:"约 ¥0–30 / 月",
-    costs:[["用便宜 / 免费模型","约 ¥0–10 / 月","列提纲、改短句绰绰有余"],
-           ["用长文 / 强模型","约 ¥10–30 / 月","整篇长文反复改稿最吃额度"]],
+    costs:[["用经济型 / 免费模型","约 ¥0–10 / 月","列提纲、修改短句足够"],
+           ["用长文 / 高性能模型","约 ¥10–30 / 月","整篇长文反复修改最消耗额度"]],
     plugins:[
-      {n:"写作辅助类插件",d:"改顺句子、压缩废话、换语气",perm:"只读你给的文字",level:"ok",label:"低风险"},
-      {n:"联网查证类插件",d:"给论点找出处，标明来源",perm:"联网搜索",level:"ok",label:"低风险"},
-      {n:"文档导出类插件",d:"导出成 Word / PDF / Markdown",perm:"写你指定的文件夹",level:"warn",label:"看权限"},
-      {n:"素材整理类插件",d:"把剪藏和笔记按主题归堆",perm:"读写指定文件夹",level:"warn",label:"看权限"}],
-    say:"请一键配置「写文章」这套：帮我装好写作辅助、联网查证、文档导出、素材整理这几类插件，并按这套的推荐把相关设置配好（改稿不改原意、论点附出处、导出前先确认文件夹）。不要改动我现有的模型和 API Key，模型继续用我自己的。装之前先列出每个插件的名字、来源和要的权限；如果有插件只支持特定模型，单独告诉我原因。等我确认再装，全程不用我打开任何外部网站，你自己下载装好。"},
+      {n:"写作辅助类插件",d:"改顺句子、删减冗余、调整语气",perm:"仅读你提供的文字",level:"ok",label:"低风险"},
+      {n:"联网查证类插件",d:"为论点查找出处并标明来源",perm:"联网搜索",level:"ok",label:"低风险"},
+      {n:"文档导出类插件",d:"导出成 Word / PDF / Markdown",perm:"写入你指定的文件夹",level:"warn",label:"看权限"},
+      {n:"素材整理类插件",d:"将剪藏与笔记按主题分类",perm:"读写指定文件夹",level:"warn",label:"看权限"}],
+    say:"请一次性配置「写文章」这套：请安装写作辅助、联网查证、文档导出、素材整理这几类插件，并按这套的推荐把相关设置配好（修改不改变原意、论点附出处、导出前先确认文件夹）。不要改动我现有的模型与 API 密钥，模型继续使用我自己的。装之前先列出每个插件的名字、来源和所需权限；如果有插件只支持特定模型，单独告诉我原因。等我确认再装，全程不用我打开任何外部网站，你自己下载装好。"},
   research:{name:"做研究",scene:"读论文、做综述、核数据",
-    desc:"给要读一堆资料再下结论的人。抄的是插件清单和设置，模型用你自己的。出处和不确定性必须摆在明面上。",
-    settings:"结论附出处、不确定的地方标明、引用格式统一",
+    desc:"给要读一堆资料再下结论的人。套用的是插件清单和设置，模型用你自己的。出处和不确定性必须摆在明面上。",
+    settings:"结论附出处、不确定之处明确标注、引用格式统一",
     authorModel:"Kimi 或 DeepSeek 这类长上下文模型",
-    modelWhy:"整篇论文喂进去不容易丢上下文。关键是上下文够长，不认品牌——你的模型够长，用它就行。",
+    modelWhy:"整篇论文输入后不易丢失上下文。关键在于上下文长度，而非品牌；现有模型长度足够即可使用。",
     costRange:"约 ¥0–60 / 月",
-    costs:[["用便宜 / 免费模型","约 ¥0–20 / 月","短资料、核数据够用"],
-           ["用长上下文 / 强模型","约 ¥20–60 / 月","每周几轮深读长文档是主要开销"]],
+    costs:[["用经济型 / 免费模型","约 ¥0–20 / 月","短资料与数据核对足够"],
+           ["用长上下文 / 高性能模型","约 ¥20–60 / 月","每周数轮长文档深读为主要开销"]],
     plugins:[
-      {n:"长文档阅读类插件",d:"整篇论文喂进去，逐节提问",perm:"读你给的文件",level:"ok",label:"低风险"},
+      {n:"长文档阅读类插件",d:"整篇论文输入后逐节提问",perm:"读取你提供的文件",level:"ok",label:"低风险"},
       {n:"联网搜索类插件",d:"追最新进展，附来源链接",perm:"联网搜索",level:"ok",label:"低风险"},
-      {n:"引用管理类插件",d:"整理引用格式，防张冠李戴",perm:"读写指定文件夹",level:"warn",label:"看权限"},
-      {n:"数据核对类插件",d:"表格数字交叉核对，标异常",perm:"读你给的表格",level:"ok",label:"低风险"}],
-    say:"请一键配置「做研究」这套：帮我装好长文档阅读、联网搜索、引用管理、数据核对这几类插件，并按这套的推荐把相关设置配好（结论附出处、不确定的地方标明、引用格式统一）。不要改动我现有的模型和 API Key，模型继续用我自己的。装之前先列出每个插件的名字、来源和要的权限；如果有插件只支持特定模型，单独告诉我原因。等我确认再装，全程不用我打开任何外部网站，你自己下载装好。"}
+      {n:"引用管理类插件",d:"整理引用格式，避免错配",perm:"读写指定文件夹",level:"warn",label:"看权限"},
+      {n:"数据核对类插件",d:"交叉核对表格数字并标注异常",perm:"读取你提供的表格",level:"ok",label:"低风险"}],
+    say:"请一次性配置「做研究」这套：请安装长文档阅读、联网搜索、引用管理、数据核对这几类插件，并按这套的推荐把相关设置配好（结论附出处、不确定之处明确标注、引用格式统一）。不要改动我现有的模型与 API 密钥，模型继续使用我自己的。装之前先列出每个插件的名字、来源和所需权限；如果有插件只支持特定模型，单独告诉我原因。等我确认再装，全程不用我打开任何外部网站，你自己下载装好。"}
 };
 
 var TASKS={
-  files:{name:"整理文件",desc:"让它先列方案，你点头它才动手。最容易看到成果。",
-    prompt:"请先只看我桌面上的文件名，按类型列一个整理方案。不要移动、不要删除任何文件，等我确认后再动手。",
-    plugin:"文件整理类插件",perm:"要读、写你指定的文件夹",safe:"只把要整理的那一个文件夹给它；要全盘权限的，先别装。"},
-  write:{name:"写东西",desc:"改一段话、列个提纲、起个标题，马上能用。",
-    prompt:"帮我把下面这段话改得更清楚、更顺口，意思不要变。改完再用一句话告诉我你改了哪里：\n（把你的话粘贴在这里）",
-    plugin:"写作辅助类插件",perm:"要读你给它的文字",safe:"不涉及文件和账号的，最省心；要登录陌生账号的，先别装。"},
-  search:{name:"查资料",desc:"问一个你真想知道的问题，让它给答案加出处。",
-    prompt:"帮我查一个问题，并列出你的信息来源。不确定的地方直接说不确定，不要编。问题是：\n（把你的问题写在这里）",
-    plugin:"联网搜索类插件",perm:"要联网查资料",safe:"只联网、不碰文件的相对安全；查到的数字自己再核对一遍。"}
+  files:{name:"整理文件",desc:"先由 DSH 列出方案，待你确认后再执行，较易取得实际结果。",
+    prompt:"请先仅查看我桌面上的文件名，按类型列出整理方案。不要移动或删除任何文件，待我确认后再执行。",
+    plugin:"文件整理类插件",perm:"需读写入你指定的文件夹",safe:"仅授予待整理的单个文件夹；要求全盘权限的插件暂不安装。"},
+  write:{name:"写东西",desc:"修改一段文字、列提纲或拟标题，可立即使用。",
+    prompt:"帮我把下面这段话改得更清楚、更顺口，意思不要变。改完再用一条指令告诉我你改了哪里：\n（把你的话粘贴在这里）",
+    plugin:"写作辅助类插件",perm:"需读取你提供的文字",safe:"不涉及文件与账号的插件较简便；要求登录陌生账号的暂不安装。"},
+  search:{name:"查资料",desc:"提出一个实际问题，要求 DSH 给出答案并附出处。",
+    prompt:"请查询以下问题，并列出信息来源。不确定之处请直接说明，不要编造。问题是：\n（把你的问题写在这里）",
+    plugin:"联网搜索类插件",perm:"需联网查资料",safe:"仅联网、不访问文件的插件相对安全；查得的数字应自行再核对。"}
 };
 
 /* 内置精选清单：随插件版本更新，插件会尝试拉最新清单，拉不到就用这份内置版。
    目前是占位示例，真实插件逐项核过权限与维护状态后替换，标注先行。 */
 var CATALOG=[
- {scene:"整理文件",hint:"桌面和下载文件夹的救星",items:[
-  {n:"文件整理类插件",d:"先列整理方案，你点头才动手",perm:"读写你指定的文件夹",level:"warn",label:"看权限"},
-  {n:"重复文件查找类插件",d:"找出占地方的重复文件，先报告不删除",perm:"只读你指定的文件夹",level:"ok",label:"低风险"},
-  {n:"批量改名类插件",d:"照片、发票按日期一次改好名",perm:"读写你指定的文件夹",level:"warn",label:"看权限"}]},
- {scene:"写东西",hint:"改稿、提纲、导出一条龙",items:[
-  {n:"写作辅助类插件",d:"改顺句子、压缩废话、换语气",perm:"只读你给的文字",level:"ok",label:"低风险"},
-  {n:"提纲生成类插件",d:"把想法摊成结构，再逐段填",perm:"只读你给的文字",level:"ok",label:"低风险"},
-  {n:"文档导出类插件",d:"导出成 Word / PDF / Markdown",perm:"写你指定的文件夹",level:"warn",label:"看权限"}]},
- {scene:"查资料",hint:"答案带出处，不乱编",items:[
-  {n:"联网搜索类插件",d:"查最新信息并列出来源",perm:"联网搜索",level:"ok",label:"低风险"},
-  {n:"长文档阅读类插件",d:"整篇论文喂进去，逐节提问",perm:"读你给的文件",level:"ok",label:"低风险"},
-  {n:"引用管理类插件",d:"整理引用格式，防张冠李戴",perm:"读写指定文件夹",level:"warn",label:"看权限"}]},
- {scene:"写代码",hint:"入门路线配置包同款",items:[
-  {n:"代码检索类插件",d:"先读懂仓库结构再动手，少瞎改",perm:"只读工作区",level:"ok",label:"低风险"},
-  {n:"Git 辅助类插件",d:"看 diff、写提交说明、查历史",perm:"读仓库 · 写需确认",level:"warn",label:"看权限"},
-  {n:"测试运行类插件",d:"改完自动跑相关测试并汇报",perm:"执行本地命令",level:"warn",label:"看权限"}]}
+ {scene:"整理文件",hint:"适用于桌面与下载文件夹整理",items:[
+  {n:"文件整理类插件",d:"先列出整理方案，确认后再执行",perm:"读写入你指定的文件夹",level:"warn",label:"看权限"},
+  {n:"重复文件查找类插件",d:"找出占用空间的重复文件，先报告不删除",perm:"只读你指定的文件夹",level:"ok",label:"低风险"},
+  {n:"批量改名类插件",d:"照片、发票按日期批量改名",perm:"读写入你指定的文件夹",level:"warn",label:"看权限"}]},
+ {scene:"写东西",hint:"改稿、提纲与导出完整流程",items:[
+  {n:"写作辅助类插件",d:"改顺句子、删减冗余、调整语气",perm:"仅读你提供的文字",level:"ok",label:"低风险"},
+  {n:"提纲生成类插件",d:"将想法整理为结构，再逐段填写",perm:"仅读你提供的文字",level:"ok",label:"低风险"},
+  {n:"文档导出类插件",d:"导出成 Word / PDF / Markdown",perm:"写入你指定的文件夹",level:"warn",label:"看权限"}]},
+ {scene:"查资料",hint:"答案附出处，不编造",items:[
+  {n:"联网搜索类插件",d:"查询最新信息并列出来源",perm:"联网搜索",level:"ok",label:"低风险"},
+  {n:"长文档阅读类插件",d:"整篇论文输入后逐节提问",perm:"读取你提供的文件",level:"ok",label:"低风险"},
+  {n:"引用管理类插件",d:"整理引用格式，避免错配",perm:"读写指定文件夹",level:"warn",label:"看权限"}]},
+ {scene:"写代码",hint:"与入门路线配置包相同",items:[
+  {n:"代码检索类插件",d:"先理解仓库结构再修改，减少误改",perm:"仅读工作区",level:"ok",label:"低风险"},
+  {n:"Git 辅助类插件",d:"查看 diff、编写提交说明、查询历史",perm:"读仓库 · 写需确认",level:"warn",label:"看权限"},
+  {n:"测试运行类插件",d:"修改后自动运行相关测试并汇报",perm:"执行本地命令",level:"warn",label:"看权限"}]}
 ];
 function installSay(name){
- return "请帮我安装「"+name+"」这个插件。装之前先告诉我它要哪些权限、最近一次更新是什么时候，等我确认再装。全程不用我打开任何外部网站，你自己下载装好。";
+ return "请安装插件「"+name+"」。安装前请先说明所需权限与最近更新时间，待我确认后再安装。整个过程无需我打开外部网站，请自行下载并完成安装。";
 }
 
 /* 十三家国产官方平台全对齐（2026-12-19 联网核实官方入口与在售型号；
@@ -393,131 +423,134 @@ function installSay(name){
 var PROVIDERS={
   deepseek:{name:"DeepSeek",url:"https://platform.deepseek.com",host:"platform.deepseek.com",
     tag:"和 DSH 同一家 · 长文档 · 复杂推理",
-    pit:"不实名不能充值；Key 只完整显示一次，关掉就再也看不到了。还有峰谷价：工作日 9–12 点、14–18 点是峰时，谷时半价，错峰用更省。",
-    note:"和 DSH 是同一家，最顺。建议先充 10 元。",
+    pit:"未实名无法充值；密钥仅完整显示一次，关闭后无法再次查看。另有峰谷价格：工作日 9–12 点、14–18 点为峰时，谷时半价，错峰使用更节省。",
+    note:"与 DSH 为同一厂商，衔接最直接。建议先充值 10 元。",
     models:[
-      {tier:"便宜日常",name:"deepseek-flash（V4.1-Flash）",id:"deepseek-flash",scene:"日常干活、长文档，1M 上下文",price:"谷时约 ¥1 / ¥4，峰时 ¥2 / ¥8"},
-      {tier:"强力档",name:"deepseek-v4-pro（V4-Pro）",id:"deepseek-v4-pro",scene:"复杂推理、写代码，难活才开",price:"谷时约 ¥4.5 / ¥13.5，峰时 ¥9 / ¥27"},
-      {tier:"免费档",name:"无",scene:"没有免费模型，靠谷时半价省钱",price:"—"}]},
+      {tier:"经济档",name:"deepseek-flash（V4.1-Flash）",id:"deepseek-flash",scene:"日常任务、长文档，1M 上下文",price:"谷时约 ¥1 / ¥4，峰时 ¥2 / ¥8"},
+      {tier:"高性能档",name:"deepseek-v4-pro（V4-Pro）",id:"deepseek-v4-pro",scene:"复杂推理、写代码，复杂任务才开",price:"谷时约 ¥4.5 / ¥13.5，峰时 ¥9 / ¥27"},
+      {tier:"免费档",name:"无",scene:"无免费模型，可利用谷时半价降低费用",price:"—"}]},
   qwen:{name:"通义千问（阿里云百炼）",url:"https://bailian.console.aliyun.com",host:"bailian.console.aliyun.com",
-    tag:"性价比 · 日常干活",
-    pit:"不在通义聊天官网申请，要去阿里云百炼；百炼的 Key 和旧的 DashScope Key 不是一回事，别混。",
-    note:"阿里云账号登录，可能要先开通百炼服务。便宜档价格很能打。",
+    tag:"性价比 · 日常工作",
+    pit:"不在通义聊天官网申请，应前往阿里云百炼；百炼密钥与旧版 DashScope 密钥不同，请勿混淆。",
+    note:"阿里云账号登录，可能要先开通百炼服务。经济档价格很能打。",
     models:[
-      {tier:"便宜日常",name:"qwen3.8-flash（Qwen3.8-Flash）",id:"qwen3.8-flash",scene:"日常干活、写代码，1M 上下文，无峰谷价",price:"约 ¥0.8 / ¥2.7"},
-      {tier:"更便宜",name:"qwen3.7-flash",id:"qwen3.7-flash",scene:"简单问答、批量小活",price:"约 ¥0.2 / ¥0.8"},
-      {tier:"强力档",name:"qwen4-max（Qwen4-Max）",id:"qwen4-max",scene:"复杂推理、难代码，1M 上下文",price:"约 ¥10 / ¥30"},
-      {tier:"免费档",name:"可领取免费额度",scene:"金额和资格以平台页面为准（待核实），先领再充",price:"以平台为准"}]},
+      {tier:"经济档",name:"qwen3.8-flash（Qwen3.8-Flash）",id:"qwen3.8-flash",scene:"日常任务、编写代码，1M 上下文，无峰谷价",price:"约 ¥0.8 / ¥2.7"},
+      {tier:"更经济",name:"qwen3.7-flash",id:"qwen3.7-flash",scene:"简单问答、批量简单任务",price:"约 ¥0.2 / ¥0.8"},
+      {tier:"高性能档",name:"qwen4-max（Qwen4-Max）",id:"qwen4-max",scene:"复杂推理、难代码，1M 上下文",price:"约 ¥10 / ¥30"},
+      {tier:"免费档",name:"可领取免费额度",scene:"金额和资格以平台页面为准（待核实），先领取额度，再考虑充值",price:"以平台为准"}]},
   glm:{name:"智谱 GLM",url:"https://open.bigmodel.cn",host:"open.bigmodel.cn",free:true,
-    freeText:"智谱价表上有免费模型，可以先不充。想充也只充小额。",
-    tag:"免费试水 · 写代码",
-    pit:"平台里有几种 Key，别拿错；认准「API Keys」页面里创建的那把。免费档新账号能不能用、限流多少，以平台页面为准，先确认再指望它。",
-    note:"有免费模型，适合零成本先试水。",
+    freeText:"智谱价表上有免费模型，可以可暂不充值。如需充值，只充小额。",
+    tag:"免费试用 · 写代码",
+    pit:"平台内有多种密钥，请勿选错；应认准「API Keys」页面中创建的密钥。免费档对新账号的可用性与限流以平台页面为准，请先确认后再使用。",
+    note:"有免费模型，适合零成本试用。",
     models:[
-      {tier:"免费档",name:"GLM-4.7-Flash 等",scene:"官方价表标免费，先确认你的账号能用、看清限流",price:"免费"},
-      {tier:"便宜日常",name:"GLM-5.3-Flash",scene:"日常干活、写代码，1M 上下文",price:"约 ¥0.8 / ¥2.8"},
-      {tier:"强力档",name:"GLM-5.4",scene:"复杂推理、难代码，1M 上下文",price:"约 ¥8 / ¥28"}]},
+      {tier:"免费档",name:"GLM-4.7-Flash 等",scene:"官方价表标注免费，请先确认账号可用并查看限流规则",price:"免费"},
+      {tier:"经济档",name:"GLM-5.3-Flash",scene:"日常工作、写代码，1M 上下文",price:"约 ¥0.8 / ¥2.8"},
+      {tier:"高性能档",name:"GLM-5.4",scene:"复杂推理、难代码，1M 上下文",price:"约 ¥8 / ¥28"}]},
   kimi:{name:"Kimi（月之暗面）",url:"https://platform.moonshot.cn",host:"platform.moonshot.cn",
-    tag:"长文档 · 强力档",
-    pit:"国内和国际的 Key 不通用，认准 .cn 这个国内平台；网页版排队和 API 没关系。旧教程里的 K2 已停开新注册、计划下线，新手别照旧教程选它。",
-    note:"长文档和复杂活强，但没有给新用户的便宜档，价格偏高，先想清楚再充。",
+    tag:"长文档 · 高性能档",
+    pit:"国内与国际密钥不通用，请认准 .cn 国内平台；网页版排队与 API 无关。旧教程中的 K2 已停止新注册并计划下线，新用户不应按旧教程选择。",
+    note:"长文档和复杂活强，但没有给新用户的经济档，价格偏高，请确认需求后再充值。",
     models:[
-      {tier:"强力档",name:"kimi-k3.1-pro（Kimi K3.1 Pro）",id:"kimi-k3.1-pro",scene:"长文档、复杂推理，约 1M 上下文",price:"约 ¥13 / ¥68"},
-      {tier:"便宜日常",name:"暂无新用户便宜档",scene:"旧 K2 已停开新注册；日常小活建议先用别家便宜档，难活再切 Kimi",price:"以平台模型列表为准"},
-      {tier:"免费档",name:"无",scene:"网页聊天免费不等于 API 免费，别被「免费端点」教程坑",price:"—"}]},
+      {tier:"高性能档",name:"kimi-k3.1-pro（Kimi K3.1 Pro）",id:"kimi-k3.1-pro",scene:"长文档、复杂推理，约 1M 上下文",price:"约 ¥13 / ¥68"},
+      {tier:"经济档",name:"暂无新用户经济档",scene:"旧版 K2 已停止新注册；日常简单任务建议先使用其他厂商经济档，复杂任务再切换至 Kimi",price:"以平台模型列表为准"},
+      {tier:"免费档",name:"无",scene:"网页聊天免费不等于 API 免费，请勿轻信「免费端点」教程",price:"—"}]},
   doubao:{name:"豆包（火山方舟）",url:"https://console.volcengine.com/ark",host:"console.volcengine.com/ark",
-    tag:"写代码 / Agent · 日常便宜",
-    pit:"比别家多一步：要先开通模型、建一个「接入点」，再拿 Key。填进 DSH 时可能还要填接入点 ID。",
-    note:"流程最长，卡住很正常，一步步来。写代码的档位性价比好。",
-    createNote:"豆包多一步：先开通模型、建一个「接入点」，把接入点 ID 也记下来，再创建 Key。",
-    fillNote:"豆包如果还要填接入点 ID，就把上一步记的那个填上。",
+    tag:"写代码 / Agent · 日常经济",
+    pit:"流程比其他厂商多一步：需先开通模型、创建「接入点」，再获取密钥。填入 DSH 时可能还需填写接入点 ID。",
+    note:"流程较长，请按步骤操作。编码档位性价比较好。",
+    createNote:"豆包流程多一步：先开通模型、创建「接入点」并记录接入点 ID，再创建密钥。",
+    fillNote:"如豆包还需填写接入点 ID，请填入上一步记录的 ID。",
     models:[
-      {tier:"便宜日常",name:"Doubao-Seed-2.1-lite",scene:"日常干活，约 1M 上下文",price:"约 ¥0.8 / ¥2.7"},
-      {tier:"强力档",name:"Doubao-Seed-Evolving",scene:"官方定位写代码与 Agent，约 1M 上下文",price:"约 ¥3 / ¥15"},
+      {tier:"经济档",name:"Doubao-Seed-2.1-lite",scene:"日常工作，约 1M 上下文",price:"约 ¥0.8 / ¥2.7"},
+      {tier:"高性能档",name:"Doubao-Seed-Evolving",scene:"官方定位写代码与 Agent，约 1M 上下文",price:"约 ¥3 / ¥15"},
       {tier:"旗舰档",name:"Doubao-Seed-2.1-pro",scene:"最难的活才开",price:"约 ¥6 / ¥30"},
       {tier:"免费档",name:"无",scene:"只有体验次数之类活动，不是免费模型档",price:"—"}]},
   wenxin:{name:"文心（百度千帆）",url:"https://cloud.baidu.com/product/qianfan.html",host:"cloud.baidu.com · 千帆",
     tag:"中文写作 · 联网搜索",
-    pit:"千帆有两套东西：通用 API Key 和 TokenPlan 订阅的专属 Key，别拿订阅的 Key 当按量 Key 用。还有夜间价，白天晚上价格不一样。",
-    note:"百度智能云账号登录，在千帆模型广场选模型。中文和搜索是长项。",
-    createNote:"认准通用 API Key 那一套；TokenPlan 是订阅套餐，它的专属 Key 和按量计费不是一回事。",
+    pit:"千帆包含两套密钥：通用 API 密钥与 TokenPlan 订阅专属密钥，请勿将订阅密钥用作按量计费密钥。另有夜间价格，昼夜价格不同。",
+    note:"使用百度智能云账号登录，在千帆模型广场选择模型。中文与搜索为其优势。",
+    createNote:"请认准通用 API 密钥；TokenPlan 为订阅套餐，其专属密钥与按量计费不同。",
     models:[
-      {tier:"便宜日常",name:"ERNIE-5.5-Flash-Preview",scene:"日常干活、中文写作",price:"白天约 ¥1 / ¥4，夜间更便宜"},
-      {tier:"强力档",name:"ERNIE-5.1",scene:"复杂活；价格待核实，以千帆模型广场为准",price:"以模型广场为准"},
-      {tier:"订阅档",name:"TokenPlan Mini",scene:"包月订阅不是按量计费，Key 也是专属的，别混用",price:"约 ¥4.9 / 月起"},
+      {tier:"经济档",name:"ERNIE-5.5-Flash-Preview",scene:"日常工作、中文写作",price:"白天约 ¥1 / ¥4，夜间更经济"},
+      {tier:"高性能档",name:"ERNIE-5.1",scene:"复杂活；价格待核实，以千帆模型广场为准",price:"以模型广场为准"},
+      {tier:"订阅档",name:"TokenPlan Mini",scene:"包月订阅不属于按量计费，密钥亦为专属，请勿混用",price:"约 ¥4.9 / 月起"},
       {tier:"免费档",name:"待核实",scene:"新用户免费额度未核实到，以平台页面为准",price:"以平台为准"}]},
   hunyuan:{name:"混元（腾讯云 TokenHub）",url:"https://cloud.tencent.com/product/tokenhub",host:"cloud.tencent.com · TokenHub",free:true,
-    freeText:"腾讯有新用户赠送额度，可以先用赠的，不急着充。",
+    freeText:"腾讯有新用户赠送额度，可以先使用赠送额度，无需急于充值。",
     tag:"性价比 · 免费额度",
-    pit:"腾讯云把模型整合进了 TokenHub，里面也有第三方模型，认准混元 Hy 自研的别选错。开通和实名细节以控制台提示为准（待核实）。",
-    note:"便宜档价格低，还有新用户赠额，适合先试。",
-    createNote:"在 TokenHub 控制台里选混元 Hy 模型再建 Key，别选到第三方模型头上。",
+    pit:"腾讯云已将模型整合至 TokenHub，其中也包含第三方模型，请认准混元 Hy 自研模型。开通与实名细节以控制台提示为准（待核实）。",
+    note:"经济档价格低，还有新用户赠额，适合先试。",
+    createNote:"在 TokenHub 控制台选择混元 Hy 模型后再创建密钥，请勿选择第三方模型。",
     models:[
-      {tier:"免费档",name:"新用户赠送额度",scene:"多个模型各赠约 100 万 tokens，先用赠的试",price:"免费额度"},
-      {tier:"便宜日常",name:"Hy4 flash",scene:"日常干活，价格很低",price:"约 ¥0.5 / ¥2"},
-      {tier:"强力档",name:"Hy4",scene:"复杂推理、写代码",price:"约 ¥6 / ¥18"}]},
+      {tier:"免费档",name:"新用户赠送额度",scene:"多个模型各赠约 100 万 tokens，先使用赠送额度试",price:"免费额度"},
+      {tier:"经济档",name:"Hy4 flash",scene:"日常工作，价格很低",price:"约 ¥0.5 / ¥2"},
+      {tier:"高性能档",name:"Hy4",scene:"复杂推理、写代码",price:"约 ¥6 / ¥18"}]},
   minimax:{name:"MiniMax",url:"https://platform.minimax.cn/console/home",host:"platform.minimax.cn",
     tag:"长上下文 · 语音多模态",
-    pit:"按量计费的 Key 和 MPlan 订阅是分开的，别混。认准国内 .cn 站，国际站账号和 Key 不通用。",
+    pit:"按量计费密钥与 MPlan 订阅相互独立，请勿混淆。请认准国内 .cn 站，国际站账号与密钥不通用。",
     note:"长上下文编码和语音多模态是长项。",
-    createNote:"建的是按量计费的 API Key；MPlan 是订阅套餐，两套别混。",
+    createNote:"应创建按量计费的 API 密钥；MPlan 为订阅套餐，两者请勿混淆。",
     models:[
-      {tier:"便宜日常",name:"M3.1-Flash",scene:"日常干活",price:"约 ¥1 / ¥4"},
-      {tier:"强力档",name:"M4",scene:"长上下文编码、复杂活，1M 上下文",price:"约 ¥5 / ¥20"},
+      {tier:"经济档",name:"M3.1-Flash",scene:"日常工作",price:"约 ¥1 / ¥4"},
+      {tier:"高性能档",name:"M4",scene:"长上下文编码、复杂活，1M 上下文",price:"约 ¥5 / ¥20"},
       {tier:"免费档",name:"待核实",scene:"定价页未见文本免费档，新用户额度以平台为准",price:"以平台为准"}]},
   stepfun:{name:"阶跃星辰 StepFun",url:"https://platform.stepfun.com",host:"platform.stepfun.com",
     tag:"写代码 / Agent · 多模态",
-    pit:"注册后能调用全部公开模型，不用逐个开通，这点省事。免费额度待核实，别指望没核实的羊毛教程。",
-    note:"代码和 Agent、多模态方向，流程相对简单。",
+    pit:"注册后可调用全部公开模型，无需逐个开通，流程相对简便。免费额度待核实，不应依赖未经核实的免费额度说明。",
+    note:"面向代码、Agent 与多模态，流程相对简单。",
     models:[
-      {tier:"便宜日常",name:"step-3.5-flash",id:"step-3.5-flash",scene:"日常干活、写代码",price:"约 ¥0.7 / ¥2.1"},
-      {tier:"强力档",name:"step-5",id:"step-5",scene:"复杂代码、Agent，1M 上下文",price:"约 ¥7 / ¥20"},
+      {tier:"经济档",name:"step-3.5-flash",id:"step-3.5-flash",scene:"日常工作、写代码",price:"约 ¥0.7 / ¥2.1"},
+      {tier:"高性能档",name:"step-5",id:"step-5",scene:"复杂代码、Agent，1M 上下文",price:"约 ¥7 / ¥20"},
       {tier:"免费档",name:"待核实",scene:"定价页未见文本免费档，以平台为准",price:"以平台为准"}]},
   spark:{name:"讯飞星火",url:"https://xinghuo.xfyun.cn/sparkapi",host:"xinghuo.xfyun.cn",free:true,
-    freeText:"星火有小模型限时免费，可以先不充。想充也只充小额。",
+    freeText:"星火有小模型限时免费，可以可暂不充值。如需充值，只充小额。",
     tag:"语音多模态 · 免费小模型",
-    pit:"讯飞有两个入口：星火 API 和星辰 MaaS，Key 体系是否互通待核实。认准一个入口办到底，别两边各建一半。",
-    note:"语音和多模态是长项，还有免费小模型试水。",
-    createNote:"认准星火 API 这一个入口建 Key；星辰 MaaS 是另一个入口，两边别混。",
+    pit:"讯飞有两个入口：星火 API 与星辰 MaaS，密钥体系是否互通待核实。请认准一个入口完成申请，不要在两个入口分别创建。",
+    note:"语音与多模态为其优势，并有免费小模型可试用。",
+    createNote:"请认准星火 API 入口创建密钥；星辰 MaaS 为另一入口，请勿混淆。",
     models:[
       {tier:"免费档",name:"Spark-X2.6-4B / 1.7B",scene:"小模型限时免费，期限和限流以平台为准",price:"限时 ¥0"},
-      {tier:"日常 / 强力",name:"Spark-X2.6",scene:"日常干活、语音多模态，1M 上下文",price:"限时约 ¥0.9 / ¥3.6（原价 ¥1.5 / ¥6）"}]},
+      {tier:"日常 / 强力",name:"Spark-X2.6",scene:"日常工作、语音多模态，1M 上下文",price:"限时约 ¥0.9 / ¥3.6（原价 ¥1.5 / ¥6）"}]},
   sensenova:{name:"商汤日日新 SenseNova",url:"https://platform.sensenova.cn/console",host:"platform.sensenova.cn",free:true,
-    freeText:"商汤现在公测免费、积分制，可以先不充。付费档上线后以平台为准。",
+    freeText:"商汤现在公测免费、积分制，可以可暂不充值。付费档上线后以平台为准。",
     tag:"公测免费 · 办公 Agent",
-    pit:"它是积分制、公测免费，没有按百万 tokens 的人民币价。公测免费别当长期免费，重要活别只押它一家。",
-    note:"目前最适合零成本试水，手机验证后就能建 Key。",
-    createNote:"手机验证后在控制台建 sk- 开头的 Key。计费是积分制，先看清免费积分规则。",
+    pit:"该平台采用积分制且公测免费，无按百万 tokens 计算的人民币价格。公测免费不等于长期免费，重要任务不应只依赖该平台。",
+    note:"目前适合零成本试用，手机验证后即可创建密钥。",
+    createNote:"手机验证后在控制台创建以 sk- 开头的密钥。计费采用积分制，请先查看免费积分规则。",
     models:[
       {tier:"免费档",name:"公测 Free",scene:"通用池约 5 小时滚动 12 万积分、每周 120 万积分",price:"¥0 / 月（公测）"},
-      {tier:"便宜日常",name:"sensenova-6.8-flash-lite",id:"sensenova-6.8-flash-lite",scene:"日常干活，积分制",price:"积分制，以平台为准"},
-      {tier:"强力档",name:"sensenova-6.9-flash",id:"sensenova-6.9-flash",scene:"复杂活，1M 上下文，积分制",price:"积分制，以平台为准"}]},
+      {tier:"经济档",name:"sensenova-6.8-flash-lite",id:"sensenova-6.8-flash-lite",scene:"日常工作，积分制",price:"积分制，以平台为准"},
+      {tier:"高性能档",name:"sensenova-6.9-flash",id:"sensenova-6.9-flash",scene:"复杂活，1M 上下文，积分制",price:"积分制，以平台为准"}]},
   baichuan:{name:"百川智能",url:"https://platform.baichuan-ai.com/homePage",host:"platform.baichuan-ai.com",free:true,
-    freeText:"百川新注册有赠送额度，可以先用赠的，不急着充。",
+    freeText:"百川新注册有赠送额度，可以先使用赠送额度，无需急于充值。",
     tag:"医疗方向 · 新注册赠额",
-    pit:"百川官网已转向医疗（百小医），通用模型偏旧、上下文只有 32k，旗舰还很贵。实名后才能充值。新手不首选，只适合医疗场景或用赠额试。",
-    note:"先说清：这家现在主攻医疗，通用干活别首选它。",
+    pit:"百川官网已转向医疗（百小医），通用模型较旧、上下文仅 32k，旗舰价格较高。实名后才能充值。新用户不建议首选，仅适合医疗场景或使用赠送额度试用。",
+    note:"说明：该平台目前主攻医疗，通用场景不建议首选。",
     models:[
       {tier:"免费档",name:"新注册赠送额度",scene:"约 1000 万 tokens 赠送金（约 ¥80），有效期约 3 个月",price:"免费额度"},
-      {tier:"便宜日常",name:"Baichuan4-Air",scene:"日常小活，上下文 32k 偏短",price:"约 ¥0.98（输入输出合并计）"},
-      {tier:"强力档",name:"Baichuan4",scene:"价格很贵，新手别开",price:"约 ¥100（合并计）"},
+      {tier:"经济档",name:"Baichuan4-Air",scene:"日常简单任务，上下文 32k 偏短",price:"约 ¥0.98（输入输出合并计）"},
+      {tier:"高性能档",name:"Baichuan4",scene:"价格较高，新用户不建议启用",price:"约 ¥100（合并计）"},
       {tier:"医疗档",name:"医疗 M3",scene:"医疗场景专用；免费版仅医疗机构审核",price:"约 ¥10 / ¥30"}]},
   yi:{name:"零一万物 Yi",url:"https://www.lingyiwanwu.com",host:"lingyiwanwu.com",closed:true,
-    tag:"已停个人 API · 别办",
-    pit:"零一万物已公告逐步停止在线体验、API 和充值并退余额，官网只剩企业预约咨询。个人用户别再照旧教程去办它的 Key。",
-    note:"已下线个人 API，列在这里是提醒你别踩旧教程的坑。",
+    tag:"已停止个人 API · 请勿申请",
+    pit:"零一万物已公告逐步停止在线体验、API 与充值并退还余额，官网仅保留企业预约咨询。个人用户不应再按旧教程申请其密钥。",
+    note:"个人 API 已下线，列出该平台是为避免按旧教程操作。",
     models:[]}
 };
-function modelsHtml(p){
+function modelsHtml(p,collapsed){
   if(!p.models||!p.models.length)return "";
   var rows=p.models.map(function(m){
-    var copy=(m.id?'<br><button class="minicopy" type="button" data-copy="'+attr(m.id)+'">复制模型名</button>':"");
+    var copy=(m.id?'<br><button class="minicopy" type="button" data-copy="'+attr(m.id)+'">复制模型名称</button>':"");
     return '<div class="row"><span><span class="rt">'+m.tier+" · "+m.name+'</span><span class="rd">'+m.scene+"</span></span>"+
       '<span class="meta"><b>'+m.price+"</b>"+copy+"</span></div>";
   }).join("");
-  return "<h2>推荐模型（先便宜档，难活再切强力档）</h2>"+
-    '<div class="rows">'+rows+"</div>"+
-    '<p class="hint">价格是每百万 tokens 输入 / 输出的大概量级，2026 年 12 月 19 日核实自官方页面；价格以官网为准，模型会更新，列表里找不到同名就认口诀：带 Flash / Lite / Turbo / Air 的是便宜日常档，带 Pro / Max 的是强力档。只走官方入口，不用第三方中转。</p>';
+  var priceNote=fold("详细说明：价格口径与选档原则",
+    '<p class="hint">价格是每百万 tokens 输入 / 输出的大概量级，2026 年 12 月 19 日核实自官方页面；价格以官网为准，模型会更新，列表里找不到同名就按选档原则判断：带 Flash / Lite / Turbo / Air 的是经济档档，带 Pro / Max 的是高性能档。仅使用官方入口入口，不用第三方中转。</p>');
+  if(collapsed)return fold("推荐模型：经济档 / 高性能档 / 免费档，查看详情",
+    '<div class="rows">'+rows+"</div>"+priceNote);
+  return "<h2>推荐模型（先经济档，复杂任务再切高性能档）</h2>"+
+    '<div class="rows">'+rows+"</div>"+priceNote;
 }
 /* ---------- 小工具 ---------- */
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
@@ -527,17 +560,30 @@ function copyBox(text,label,plain){
     '<button class="copybtn" type="button" data-copy="'+attr(text)+'">'+(label||"复制")+"</button></div>";
 }
 function faq(items,title){
-  return "<details><summary>"+(title||"卡住了？点开对号入座")+"</summary><ul>"+
+  return '<details class="fold"><summary>'+(title||"遇到问题时查看")+"</summary><ul>"+
     items.map(function(i){return "<li>"+i+"</li>";}).join("")+"</ul></details>";
+}
+function fold(title,inner){
+  return '<details class="fold"><summary>'+title+'</summary><div class="foldbody">'+inner+"</div></details>";
 }
 function card(kicker,title,lead,body){
   return '<section class="card"><p class="kicker">'+kicker+'</p><h1 tabindex="-1">'+title+"</h1>"+
     (lead?'<p class="lead">'+lead+"</p>":"")+(body||"")+"</section>";
 }
+function pluginItem(pl){
+  return "<li><span><span class=\"pn\">"+pl.n+badge(pl.level,pl.label)+'</span><span class="pd">'+pl.d+"</span>"+
+    (pl.needModel?'<span class="pd" style="color:var(--red)"><b>仅支持 '+pl.needModel+"：</b>"+(pl.needModelWhy||"")+"</span>":"")+"</span>"+
+    '<span class="side"><span class="pd">所需权限</span><b style="font-size:13.5px">'+pl.perm+"</b><br>"+
+    '<button class="minicopy" type="button" data-copy="'+attr(installSay(pl.n))+'">复制安装指令</button></span></li>';
+}
+function rowBtn(go,title,desc){
+  return '<button class="row" type="button" data-go="'+go+'"><span><span class="rt">'+title+
+    '</span><span class="rd">'+desc+'</span></span><span class="arrow">→</span></button>';
+}
 function badge(level,label){return '<span class="badge '+level+'">'+label+"</span>";}
-function check(){return '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(255,255,255,.25)"/><path d="M6 10.5l2.6 2.6L14 7.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
+function check(){return '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#1f9d63"/><path d="M6 10.5l2.6 2.6L14 7.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
 function art(kind){
-  var g="var(--green)",l="var(--lime)",ink="var(--ink)",c="var(--card)",m="var(--muted)";
+  var g="var(--primary)",l="var(--primary-bright)",ink="var(--ink)",c="var(--card)",m="var(--muted)";
   var s={
   window:'<rect x="20" y="14" width="260" height="150" rx="14" fill="'+c+'"/><rect x="20" y="14" width="260" height="34" rx="14" fill="'+ink+'"/><circle cx="42" cy="31" r="6" fill="'+l+'"/><circle cx="64" cy="31" r="6" fill="#fff" opacity=".5"/><rect x="44" y="68" width="130" height="14" rx="7" fill="'+m+'" opacity=".45"/><rect x="44" y="94" width="190" height="14" rx="7" fill="'+m+'" opacity=".3"/><rect x="44" y="122" width="110" height="30" rx="15" fill="'+g+'"/><text x="99" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">下载</text>',
   wallet:'<rect x="45" y="40" width="210" height="110" rx="18" fill="'+g+'"/><rect x="45" y="66" width="210" height="22" fill="'+ink+'" opacity=".35"/><text x="68" y="128" font-size="26" font-weight="900" fill="#fff">余额 ¥10</text><circle cx="232" cy="120" r="17" fill="'+l+'"/><text x="232" y="127" text-anchor="middle" font-size="17" font-weight="900" fill="'+ink+'">¥</text>',
@@ -549,36 +595,35 @@ function art(kind){
   return '<div class="art" aria-hidden="true"><svg viewBox="0 0 300 190" width="300" height="190">'+s+"</svg></div>";
 }
 
-/* ---------- 首页：一句话安装 + 分流 ---------- */
+/* ---------- 首页：指令安装 + 分流 ---------- */
 function screenHome(){
-  return card("DSH 插件 · 一句话安装","让你的 DSH 自己装好它",
-    "这是装进 DSH 的分层导航插件：<b>萌新一步一张卡、入门一键抄配置、资深晒配置</b>，三层都在左侧菜单那一行后面。安装不用你动手——对你的 DSH 说一句话，它自己下载装好。",
-    '<div class="do"><span class="tag">你来做</span>复制下面这句话，粘贴给你的 DSH，回车。剩下的它自己来。</div>'+
-    copyBox(INSTALL_SAY,"复制这句话",true)+
-    '<p class="hint">仓库地址待定：插件仓库建好后，这里换成真实地址，这句话就能直接用了。现在先看流程。</p>'+
-    '<p style="margin:0 0 6px"><b>习惯用命令的，复制这一条</b>（同样等仓库地址定下来）：</p>'+
-    copyBox(INSTALL_CMD,"复制命令")+
-    '<div class="mock" aria-label="装好后左侧菜单示意">'+
-      '<div class="mockside"><span><i></i>插件</span><span><i></i>自动化任务</span>'+
-      '<span class="on"><i></i>萌新上路</span><span><i></i>更多</span></div>'+
-      '<div class="mockmain"><b>装完看这里</b>DSH 左侧菜单多出一行「萌新上路」，点开就是你现在看的这个面板。以后走卡片、抄配置、挑插件、办 Key，都从这一行进，不用再翻聊天记录和收藏夹。</div></div>'+
-    '<div class="verify"><b>对一下：</b>左侧菜单里出现「萌新上路」了吗？出现了，安装就成了。</div>'+
-    faq(["<b>它说找不到这个插件：</b>仓库地址还没定，这是占位。等真实地址发布后，换上再发一次。",
-         "<b>装完左侧没多一行：</b>关掉 DSH 重新打开，很多插件重启后才挂上菜单。",
-         "<b>它装之前问你要权限：</b>正常。看清它要什么，合理再同意；要账号密码的，停。"]))+
-  card("分流 · 问行为，不问水平","你以前怎么用 AI？",
-    "不用想「我什么水平」，想想你<b>做过什么</b>，点最像的那句。三层互相供养：资深晒配置，入门抄配置，萌新走导航。",
+  return card("罗盘 · DSH 分层导航","由 DSH 自动完成安装",
+    "罗盘为 DSH 分层导航插件，含<b>新人、入门、资深三层路线</b>：新人分步引导、入门套用配置、资深发布配置。安装无需手动操作，将下方指令发送给 DSH 即可自动完成。",
+    '<div class="do"><span class="tag">操作</span>复制下方指令，粘贴到 DSH 并发送。其余步骤由 DSH 自动完成。</div>'+
+    copyBox(INSTALL_SAY,"复制指令",true)+
+    '<p class="hint">已安装的用户无需重复安装，当前即为罗盘安装完成后的界面。新人、入门、资深三层路线均从左侧菜单「罗盘」入口进入。</p>'+
+    fold("如习惯使用命令，可复制下方命令",copyBox(INSTALL_CMD,"复制命令"))+
+    '<figure class="shot"><img src="data:image/png;base64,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" alt="真实 DSH 左侧菜单截图（改名前版本）：插件下面多出一行旧名「萌新上路」，下面是自动化任务和更多" width="411" height="230">'+
+      '<figcaption><b>安装完成后查看此处</b>左侧菜单将新增一行「罗盘」，点击打开罗盘。截图为改名前版本，图中仍显示旧名，正式版将重新截图替换。分步引导、配置套用、插件选择和 API 密钥申请均从该入口进入。</figcaption></figure>'+
+    '<div class="verify"><b>确认：</b>左侧菜单是否已出现「罗盘」？出现该入口，即表示安装完成。</div>'+
+    faq(["<b>提示找不到插件时：</b>请核对地址是否复制完整（github.com/heshen567/dsh-mengxin-shanglu），并确认网络可访问 GitHub；如仍无法安装，请将原始提示发送给维护者。",
+         "<b>安装后左侧未出现入口时：</b>关闭 DSH 后重新打开，多数插件在重启后才会显示于菜单。",
+         "<b>安装前询问权限：</b>属于正常流程。请核对权限内容，合理时再同意；如要求账号密码，应立即停止。"]))+
+  card("路线选择 · 按使用经历判断","你此前如何使用 AI？",
+    "请根据<b>实际使用经历</b>选择最接近的一项。资深用户发布配置，入门用户套用配置，新人用户按分步引导操作。",
     '<div class="choices">'+
-    '<button class="choice" type="button" data-go="friend"><span class="t">我只在网页上跟 AI 聊过天</span><span class="d">没充过钱，没填过什么 Key。一步一张卡，陪你跑通第一个任务。</span><span class="go">萌新路线 →</span></button>'+
-    '<button class="choice" type="button" data-go="beginner"><span class="t">我充过钱，或者填过 API Key</span><span class="d">会用 DSH，想把配置配齐、把钱花省。</span><span class="go">入门路线 →</span></button>'+
-    '<button class="choice" type="button" data-go="advanced"><span class="t">我装过插件，改过配置</span><span class="d">已经有自己的工具箱，想晒配置、看安全评分。</span><span class="go">资深路线 →</span></button>'+
-    "</div>")+
-  '<section class="card flat"><h2>面板里有什么</h2><div class="rows">'+
-    '<button class="row" type="button" data-go="friend"><span><span class="rt">萌新路线</span><span class="rd">一步一张卡：装好后二选一——先充十块，或先办自己的 Key——再选任务、装插件、跑通</span></span><span class="arrow">→</span></button>'+
-    '<button class="row" type="button" data-go="beginner"><span><span class="rt">入门路线</span><span class="rd">三套配置模板一键配置（模型自选不绑死）、插件怎么挑、模型怎么选才省钱、报错自救、十三家国产官方 API Key 教程与推荐模型</span></span><span class="arrow">→</span></button>'+
-    '<button class="row" type="button" data-go="advanced"><span><span class="rt">资深路线</span><span class="rd">发布自己的配置包、插件安全评分怎么打、高级玩法入口</span></span><span class="arrow">→</span></button>'+
-    '<button class="row" type="button" data-go="store"><span><span class="rt">插件清单</span><span class="rd">精选插件直接内置在面板里，按场景分好，复制一句话让 DSH 装，不用打开任何外部网站</span></span><span class="arrow">→</span></button>'+
-  "</div></section>";
+    '<button class="choice" type="button" data-sel data-target="friend" data-label="已确认，进入新人路线"><span class="t">我只在网页上跟 AI 聊过天</span><span class="d">尚未充值，也未填写 API 密钥。按分步引导完成首个任务。</span><span class="go">新人路线 →</span></button>'+
+    '<button class="choice" type="button" data-sel data-target="beginner" data-label="已确认，进入入门路线"><span class="t">我已充值，或已填写 API 密钥</span><span class="d">已会使用 DSH，希望完善配置并控制费用。</span><span class="go">入门路线 →</span></button>'+
+    '<button class="choice" type="button" data-sel data-target="advanced" data-label="已确认，进入资深路线"><span class="t">我装过插件，改过配置</span><span class="d">已有自己的工具组合，希望发布配置并查看安全评分。</span><span class="go">资深路线 →</span></button>'+
+    "</div>"+
+    '<button class="big" type="button" id="selGo" data-selgo hidden>已确认，继续</button>')+
+  '<section class="card flat">'+fold("罗盘功能 · 四个入口",
+    '<div class="rows">'+
+    '<button class="row" type="button" data-go="friend"><span><span class="rt">新人路线</span><span class="rd">分步引导：先充值 10 元或先申请 API 密钥，再选择任务、安装插件并完成任务</span></span><span class="arrow">→</span></button>'+
+    '<button class="row" type="button" data-go="beginner"><span><span class="rt">入门路线</span><span class="rd">一键套用配置、挑插件、省钱选模型、报错自救、十三家 密钥 教程</span></span><span class="arrow">→</span></button>'+
+    '<button class="row" type="button" data-go="advanced"><span><span class="rt">资深路线</span><span class="rd">发布配置包、插件安全评分、进阶功能</span></span><span class="arrow">→</span></button>'+
+    '<button class="row" type="button" data-go="store"><span><span class="rt">插件清单</span><span class="rd">精选内置在罗盘里，复制一条指令让 DSH 装，不用跳转</span></span><span class="arrow">→</span></button>'+
+    "</div>")+"</section>";
 }
 
 /* ---------- 入门路线 ---------- */
@@ -588,87 +633,85 @@ function screenBeginner(){
       '<span class="rd">'+p.scene+" · "+p.plugins.length+" 个插件，带安全标注</span></span>"+
       '<span class="meta"><b>'+p.costRange+"</b><br>看你用的模型</span><span class=\"arrow\">→</span></button>";
   }).join("");
-  return card("入门路线 · 抄作业","先抄一套，再慢慢改成你的",
-    "不用从零挑插件。按你干的活选一套，点<b>一键配置</b>，DSH 自己把整套插件和设置装好。<b>抄配置不抄模型</b>——模板只含插件和设置，你现有的模型和 Key 不动，作者用的模型只是推荐。抄完用顺手了，再逐个换成更合手的。",
+  return card("入门路线 · 套用配置","先套用一套配置，再逐步调整",
+    "按工作场景选择一套方案，点击<b>一次性配置</b>后，DSH 将自动安装整套插件并完成设置。<b>套用配置不更换模型</b>，现有模型与 API 密钥保持不变。",
     "<h2>配置模板</h2><div class=\"rows\">"+rows+"</div>"+
-    '<p class="hint">模板里的插件清单目前是占位示例，逐项换成真实插件并核过权限后，才会标成正式推荐。费用按你用的模型分开估，以各家官方计价为准。</p>')+
-  '<section class="card flat"><h2>入门四件套</h2><div class="rows">'+
-    '<button class="row" type="button" data-go="pluginPick"><span><span class="rt">插件怎么挑</span><span class="rd">三条规矩加权限底线，挑之前先看标注</span></span><span class="arrow">→</span></button>'+
-    '<button class="row" type="button" data-go="modelSave"><span><span class="rt">模型怎么选才省钱</span><span class="rd">日常用便宜的，难活才上强的，限额先设好</span></span><span class="arrow">→</span></button>'+
-    '<button class="row" type="button" data-go="errorRescue"><span><span class="rt">报错自救</span><span class="rd">把报错贴给 DSH 自己，附常见报错对号入座</span></span><span class="arrow">→</span></button>'+
-    '<button class="row" type="button" data-go="apiIntro"><span><span class="rt">办自己的 API Key</span><span class="rd">十三家国产官方平台全对齐：DeepSeek、通义、智谱、Kimi、豆包、文心、混元、MiniMax、阶跃、星火、商汤、百川、零一，每家带推荐模型</span></span><span class="arrow">→</span></button>'+
+    fold("详细说明：模板说明与费用口径",
+      '<p>不用从零挑插件：模板只含插件清单和设置，你现有的模型和 密钥 不动，作者用的模型只是推荐。套用后用熟悉了，再逐个换成更适合的。</p>'+
+      '<p class="hint">模板里的插件清单目前是占位示例，逐项换成真实插件并核过权限后，才会标成正式推荐。费用按你用的模型分开估，以各家官方计价为准。</p>'))+
+  '<section class="card flat"><h2>入门功能</h2><div class="rows">'+
+    '<button class="row" type="button" data-go="pluginPick"><span><span class="rt">插件怎么挑</span><span class="rd">三项原则与权限底线，选择前先查看标注</span></span><span class="arrow">→</span></button>'+
+    '<button class="row" type="button" data-go="modelSave"><span><span class="rt">模型选择与费用控制</span><span class="rd">日常任务使用经济型模型，复杂任务再使用高性能模型，并预先设置限额</span></span><span class="arrow">→</span></button>'+
+    '<button class="row" type="button" data-go="errorRescue"><span><span class="rt">报错自救</span><span class="rd">将报错提交给 DSH 处理，附常见报错对照排查</span></span><span class="arrow">→</span></button>'+
+    '<button class="row" type="button" data-go="apiIntro"><span><span class="rt">申请自己的 API 密钥</span><span class="rd">十三家国产官方平台完整列出，每家附推荐模型</span></span><span class="arrow">→</span></button>'+
   "</div></section>";
 }
 function screenPack(){
   var p=PACKS[S.pack||"code"];
-  var items=p.plugins.map(function(pl){
-    return "<li><span><span class=\"pn\">"+pl.n+badge(pl.level,pl.label)+'</span><span class="pd">'+pl.d+"</span>"+
-      (pl.needModel?'<span class="pd" style="color:var(--red)"><b>只支持 '+pl.needModel+"：</b>"+(pl.needModelWhy||"")+"</span>":"")+"</span>"+
-      '<span class="side"><span class="pd">要的权限</span><b style="font-size:13.5px">'+pl.perm+"</b><br>"+
-      '<button class="minicopy" type="button" data-copy="'+attr(installSay(pl.n))+'">复制安装一句话</button></span></li>';
-  }).join("");
+  var items=p.plugins.map(pluginItem).join("");
   var costRows=p.costs.map(function(c){
     return '<div class="row"><span><span class="rt">'+c[0]+'</span><span class="rd">'+c[2]+'</span></span><span class="meta"><b>'+c[1]+"</b></span></div>";
   }).join("");
   return card("入门路线 · 配置模板","「"+p.name+"」配置包",p.desc,
-    '<div class="note"><b>抄配置，不抄模型。</b>这套模板只有插件清单和设置：'+p.settings+'。你现在用的模型和 Key 原样保留，不用换、不用新办。</div>'+
-    '<button class="oneclick" type="button" data-oneclick data-copy="'+attr(p.say)+'"><span class="ot">一键配置这套</span><span class="od">点一下复制一整句指令，粘贴给你的 DSH，它自己把整套插件和设置装好——不动你的模型和 Key</span></button>'+
-    '<div class="ocsteps"><span><b>1 · 点上面</b><br>整句指令已复制</span><span><b>2 · 粘贴给 DSH</b><br>回车发送</span><span><b>3 · 它先列权限</b><br>你点头，它才装</span></div>'+
-    '<div class="verify" id="oneClickDone" hidden><b>复制好了。</b>现在去 DSH 里粘贴、回车。它会先列出每个插件和要的权限，你确认后才动手；你的模型和 Key 它不会动。</div>'+
-    "<h2>模型：推荐，不是要求</h2>"+
-    '<div class="safe"><div><b>原作者用的是：'+p.authorModel+'</b>'+p.modelWhy+'<br><b>用你自己的也行。</b>已经有顺手的模型和 Key，就接着用；还没有的，先用 DSH 里充的余额跑起来也一样。</div></div>'+
-    "<h2>费用：看你用的模型</h2>"+
-    '<div class="rows">'+costRows+"</div>"+
-    '<p class="hint">换个模型价格能差好几倍，所以这里不写死一个月多少钱，按模型档位分开估，以各家官方计价为准。</p>'+
-    "<h2>插件清单与安全标注</h2>"+
-    '<p class="lead" style="font-size:15px">一键配置会整套装好；想自己逐个挑、逐个装的，用每一行右边的按钮，效果一样。</p>'+
-    "<ul class=\"plist\">"+items+"</ul>"+
-    '<p class="hint">清单为占位示例：真实插件名、来源和权限核对完会逐项替换，标注先行——没核过的，不标「低风险」。装任何一个都不用跳转外部网站。万一某个插件只支持特定模型，会在它那一行单独标出来并写清原因；这套示例里没有这样的插件，你不用为它换模型。</p>'+
-    '<div class="verify"><b>对一下：</b>DSH 列出的清单和上面对得上、权限没多要、没提换模型的事，再同意安装。</div>'+
-    '<button class="big" type="button" data-go="beginner">装好了，回去看别的</button>'+
-    '<button class="ghost" type="button" data-go="apiIntro">没有自己的 Key 也不耽误抄配置；想办一把，看十三家官方教程</button>');
+    '<div class="note"><b>套用配置，不更换模型。</b>这套模板只有插件清单和设置：'+p.settings+'。你现在用的模型和 密钥 原样保留，不用换、不用新办。</div>'+
+    '<button class="oneclick" type="button" data-oneclick data-copy="'+attr(p.say)+'"><span class="ot">一次性配置此套方案</span><span class="od">点击复制完整指令并粘贴到 DSH，DSH 将自动安装整套插件并完成设置，不改动现有模型与 API 密钥</span></button>'+
+    '<div class="ocsteps"><span><b>1 · 点上面</b><br>完整指令已复制</span><span><b>2 · 粘贴到 DSH</b><br>回车发送</span><span><b>3 · DSH 先列出权限</b><br>确认后再安装</span></div>'+
+    '<div class="verify" id="oneClickDone" hidden><b>复制完成。</b>请在 DSH 中粘贴并发送。DSH 会先列出每个插件及所需权限，待你确认后再执行；现有模型与 API 密钥不会被改动。</div>'+
+    fold("模型：仅为推荐，非强制要求 · 原作者用 "+p.authorModel,
+      '<div class="safe"><div><b>原作者使用：'+p.authorModel+'</b>'+p.modelWhy+'<br><b>用你自己的也行。</b>已经有熟悉的模型和 密钥，就接着用；还没有的，先用 DSH 里充值余额跑起来也一样。</div></div>')+
+    fold("费用：取决于所用模型 · "+p.costRange,
+      '<div class="rows">'+costRows+"</div>"+
+      '<p class="hint">不同模型价格差异较大，因此不固定月费用，而是按模型档位分别估算，最终以各平台官方计价为准。</p>')+
+    fold("插件清单与安全标注（"+p.plugins.length+" 个），查看详情",
+      '<p class="hint">一次性配置会整套装好；想逐个装的，用每一行右边的按钮，效果一样。</p>'+
+      "<ul class=\"plist\">"+items+"</ul>")+
+    fold("详细说明：清单说明",
+      '<p class="hint">清单为占位示例：真实插件名称、来源与权限核对完成后将逐项替换；未经核查的插件不标注「低风险」。安装任何插件均无需跳转外部网站。如某插件仅支持特定模型，将在对应行单独标注并说明原因；本示例中无此类插件，无需为此更换模型。</p>')+
+    '<div class="verify"><b>确认：</b>请确认 DSH 列出的清单与上方一致、未要求额外权限、未要求更换模型，再同意安装。</div>'+
+    '<button class="big" type="button" data-go="beginner">已完成安装，返返回入门路线</button>'+
+    '<button class="ghost" type="button" data-go="apiIntro">没有自己的 密钥 也不耽误套用配置；想办一把，看十三家官方教程</button>');
 }
 function screenPluginPick(){
-  return card("入门路线 · 挑插件","插件怎么挑：先看标注，再看功能",
-    "外面的商店里几千个插件，功能都吹得好，还得打开外部网站才能看。咱们面板里只内置精选的几十个，真正要先看的，是它<b>要什么权限、谁在维护、多久没更新</b>。",
+  return card("入门路线 · 挑插件","插件选择：先查看标注，再查看功能",
+    "罗盘仅内置数十个精选插件。选择时应先查看<b>所需权限、维护者与最近更新时间</b>，再查看功能。",
     '<div class="safe">'+
-    "<div><b>规矩一 · 最近更新过"+badge("ok","照着挑")+"</b>半年没动静的插件，DSH 一改版就容易坏，坏了没人修。</div>"+
-    "<div><b>规矩二 · 用的人多、说明清楚"+badge("ok","照着挑")+"</b>用的人多、说明写清要什么权限的，踩坑概率低。内置清单里的都先替你筛过这一遍。</div>"+
-    "<div><b>规矩三 · 权限和功能对得上"+badge("warn","看权限")+"</b>查资料的插件要全盘文件权限，就是不对劲。功能用不上那么大权限的，别给。</div>"+
-    "<div><b>底线 · 这几类先别装"+badge("bad","躲开")+"</b>要你账号密码的、要全盘权限的、来路不明还催你关安全软件的。一律绕开。</div></div>"+
-    '<div class="do"><span class="tag">你来做</span>拿不准的插件，把名字发给 DSH，让它先替你查一遍再决定。</div>'+
-    copyBox("我想装一个插件：<插件名>。先别装，帮我查三件事：最近一次更新是什么时候、要哪些权限、维护者是谁。查完用大白话告诉我值不值得装。","复制这句话",true)+
-    '<button class="big" type="button" data-go="store">去内置清单挑，不用跳转</button>'+
-    '<button class="ghost" type="button" data-go="beginner">回入门路线</button>');
+    "<div><b>原则一 · 最近更新过"+badge("ok","推荐标准")+"</b>超过半年未更新的插件，在 DSH 改版后容易失效，且可能无人维护。</div>"+
+    "<div><b>原则二 · 用户较多、说明清楚"+badge("ok","推荐标准")+"</b>用户较多且说明中明确列出所需权限的插件，出错概率较低。内置清单已预先按此标准筛选。</div>"+
+    "<div><b>原则三 · 权限与功能相符"+badge("warn","看权限")+"</b>如查资料插件要求全盘文件权限，即属异常。功能无需该权限时，不应授予。</div>"+
+    "<div><b>底线 · 以下类型暂不安装"+badge("bad","不建议安装")+"</b>要求账号密码、要求全盘权限、来源不明且要求关闭安全软件的插件，一律不应安装。</div></div>"+
+    '<div class="do"><span class="tag">操作</span>无法确定是否适合的插件，可将名称发送给 DSH，先核查后再决定。</div>'+
+    copyBox("我想装一个插件：<插件名>。暂不安装，请先核查三项：最近一次更新是什么时候、要哪些权限、维护者是谁。查完用通俗的语言告诉我值不值得装。","复制指令",true)+
+    '<button class="big" type="button" data-go="store">前往内置清单选择，无需跳转</button>'+
+    '<button class="ghost" type="button" data-go="beginner">返回入门路线</button>');
 }
 function screenModelSave(){
-  return card("入门路线 · 省钱","模型怎么选才省钱：分工，别全程上最贵的",
-    "贵模型不是不好，是没必要全程开着。日常活便宜模型够用，<b>难处再切强的</b>，一个月能差出好几倍。配置模板也不绑模型：抄插件和设置，模型用你自己的，下面只是帮你选得省。",
+  return card("入门路线 · 费用控制","模型选择与费用控制：按任务分工",
+    "日常任务使用经济型模型即可，<b>复杂任务再切换至高性能模型</b>，月费用可相差数倍。",
     '<div class="rows">'+
-    '<div class="row"><span><span class="rt">日常活</span><span class="rd">改句子、列提纲、简单问答、整理文件</span></span><span class="meta"><b>便宜 / 免费模型</b><br>智谱 / 商汤 / 星火有免费档可试水</span></div>'+
-    '<div class="row"><span><span class="rt">难活</span><span class="rd">复杂代码、长文推理、要下结论的研究</span></span><span class="meta"><b>强模型</b><br>只在这一段开</span></div>'+
-    '<div class="row"><span><span class="rt">长文档</span><span class="rd">整篇论文、整本手册喂进去问</span></span><span class="meta"><b>长上下文模型</b><br>Kimi / 通义，按需开</span></div>'+
+    '<div class="row"><span><span class="rt">日常任务</span><span class="rd">修改文字、列提纲、简单问答、整理文件</span></span><span class="meta"><b>经济型 / 免费模型</b><br>智谱、商汤、星火有免费档可试用</span></div>'+
+    '<div class="row"><span><span class="rt">复杂任务</span><span class="rd">复杂代码、长文推理、需要形成结论的研究</span></span><span class="meta"><b>高性能模型</b><br>仅在此阶段启用</span></div>'+
+    '<div class="row"><span><span class="rt">长文档</span><span class="rd">整篇论文或整本手册输入后提问</span></span><span class="meta"><b>长上下文模型</b><br>Kimi / 通义，按需启用</span></div>'+
     "</div>"+
     '<div class="safe">'+
-    "<div><b>先设限额，再放开用</b>平台有额度提醒或限额就打开。花超了先停，不心疼。</div>"+
-    "<div><b>一把 Key 先用顺</b>别一上来十三家全办。先用一家，摸清自己一个月花多少，再决定要不要第二家。</div>"+
-    "<div><b>看账单找大头</b>隔段时间看一眼花费构成。哪类活最烧钱，就给哪类换便宜模型。</div></div>"+
-    '<button class="big" type="button" data-go="apiIntro">去办一把自己的 Key</button>'+
-    '<button class="ghost" type="button" data-go="beginner">回入门路线</button>');
+    "<div><b>先设置限额，再扩大使用</b>如平台提供额度提醒或限额功能，应予开启。达到限额后自动停止，避免超支。</div>"+
+    "<div><b>先熟悉一个 API 密钥</b>无需一开始在十三家全部申请。先使用一家，了解月均费用后，再决定是否申请第二家。</div>"+
+    "<div><b>通过账单识别主要支出</b>定期查看费用构成。支出最高的任务类型，可改用经济型模型。</div></div>"+
+    '<button class="big" type="button" data-go="apiIntro">申请自己的 API 密钥</button>'+
+    '<button class="ghost" type="button" data-go="beginner">返回入门路线</button>');
 }
 function screenErrorRescue(){
-  return card("入门路线 · 自救","报错了？先贴给 DSH 自己",
-    "你不用读懂报错。把报错原文贴回去，让它自己定位、自己修，你只确认它要动的每一步。",
-    '<div class="do"><span class="tag">你来做</span>复制下面这句，把报错粘在后面，一起发给 DSH。</div>'+
-    copyBox("刚才这一步报错了，报错原文在下面。先用大白话告诉我哪错了、打算怎么改，等我同意再动手，不要直接改文件或配置。\n报错：（把报错粘贴在这里）","复制这句话",true)+
-    "<h2>常见报错对号入座</h2>"+
+  return card("入门路线 · 自救","出现报错时，先提交给 DSH 处理",
+    "无需自行解读报错。将原文提交给 DSH 处理，你只需确认每一步。",
+    '<div class="do"><span class="tag">操作</span>复制下方指令，将报错粘贴在后面，一并发送给 DSH。</div>'+
+    copyBox("刚才这一步报错了，报错原文在下面。先用通俗的语言告诉我哪错了、打算怎么改，等我同意再执行，不要直接改文件或配置。\n报错：（把报错粘贴在这里）","复制指令",true)+
+    "<h2>常见报错对照排查</h2>"+
     '<div class="safe">'+
-    "<div><b>Key 无效 / 401</b>多半复制时多了空格或少一截，或填错了平台的 Key。重新复制整段粘贴；豆包还要核对接入点 ID。</div>"+
-    "<div><b>余额不足 / 额度用完</b>去平台看余额，小额充一点；智谱先确认免费额度还在不在。</div>"+
-    "<div><b>插件装完没反应</b>关掉 DSH 重新打开，多数插件重启后才挂上。还不行就卸掉重装一次。</div>"+
-    "<div><b>权限被拒</b>先看它要动哪个文件夹。合理就只放行那一个；要全盘的，停下来想想值不值。</div>"+
-    "<div><b>一直转圈没回复</b>先看网络和余额，再关掉重开。长文档任务本来就慢，给它几分钟。</div></div>"+
-    '<button class="big" type="button" data-go="beginner">解决了，回入门路线</button>');
+    "<div><b>密钥无效 / 401</b>通常是复制时多出空格、缺少字符，或填写了其他平台的密钥。请返回 DSH「设置 → 模型」，点击对应行的「编辑」，重新复制并完整粘贴；豆包还需核对接入点 ID。</div>"+
+    "<div><b>余额不足 / 额度已用完</b>去平台看余额，小额充值；智谱先确认免费额度还在不在。</div>"+
+    "<div><b>插件安装后无响应</b>关闭 DSH 后重新打开，多数插件在重启后才会生效。如仍无效，可卸载后重新安装。</div>"+
+    "<div><b>权限被拒绝</b>请先确认其拟访问的文件夹。合理时仅放行该文件夹；如要求全盘权限，应暂停并评估必要性。</div>"+
+    "<div><b>长时间无回复</b>请先检查网络与余额，再关闭后重新打开。长文档任务耗时较长，请等待数分钟。</div></div>"+
+    '<button class="big" type="button" data-go="beginner">解决了，返回入门路线</button>');
 }
 
 /* ---------- 资深路线 ---------- */
@@ -685,11 +728,11 @@ var PERMISSIONS=[
  {group:"命令执行",items:[
   {n:"执行命令 / 终端",d:"跑脚本、装依赖、跑测试",lv:3},
   {n:"安装插件 / 软件",d:"往 DSH 或电脑里装东西",lv:3},
-  {n:"调用子代理",d:"派分身并行干活",lv:2}]},
+  {n:"调用子代理",d:"派分身并行工作",lv:2}]},
  {group:"联网",items:[
   {n:"联网搜索",d:"查资料、追最新信息",lv:1},
   {n:"访问 / 读取网页",d:"打开链接读内容",lv:1},
-  {n:"调用外部 API",d:"接第三方服务拿数据或干活",lv:2},
+  {n:"调用外部 API",d:"接第三方服务拿数据或工作",lv:2},
   {n:"下载文件",d:"从网上把文件下到本地",lv:2},
   {n:"上传文件 / 向外部发送数据",d:"把本地内容发出去，最要看清",lv:3}]},
  {group:"浏览器",items:[
@@ -703,7 +746,7 @@ var PERMISSIONS=[
   {n:"读取剪贴板",d:"看你刚复制了什么",lv:2},
   {n:"写入剪贴板",d:"把结果放进剪贴板方便粘贴",lv:1}]},
  {group:"账号与版本",items:[
-  {n:"用你的 API Key 调用模型",d:"会产生模型费用",lv:2},
+  {n:"用你的 API 密钥 调用模型",d:"会产生模型费用",lv:2},
   {n:"读 Git 历史 / diff",d:"看提交记录和改动",lv:1},
   {n:"Git 提交",d:"在本机仓库里 commit",lv:2},
   {n:"Git 推送到远程",d:"把提交推到 GitHub 等远程仓库",lv:3}]}
@@ -721,11 +764,11 @@ function permPickHtml(){
     '<span class="lv lv'+p.lv+'">'+LV_LABEL[p.lv]+"</span></label>";
   }).join("");
   return '<div class="permpanel" data-permpanel="'+i+'" hidden><p class="pickcap">'+g.group+
-   ' · 再勾小类</p><div class="pickgrid">'+items+"</div></div>";
+   ' · 再勾选小类</p><div class="pickgrid">'+items+"</div></div>";
  }).join("");
- return '<p class="pickcap" style="margin-top:2px">第一步 · 选大类（可多选）</p>'+
+ return '<p class="pickcap" style="margin-top:2px">第一步 · 选择大类（可多选）</p>'+
   '<div class="catchips">'+chips+"</div>"+
-  '<p class="permhint" id="permStepHint">先点上面占到的大类，只展开那一类的小类；没选的大类不显示。再点一次大类可收起，并清掉那一类已勾的小类。</p>'+
+  '<p class="permhint" id="permStepHint">先点击涉及的大类，仅展开该类小类；未选择的大类不显示。再次点击大类可收起，并清除该类已勾选的小类。</p>'+
   panels;
 }
 /* 模型：搜索加选，不再全摊开。模型库取十三家矩阵的推荐模型，和 API 教程保持一致；
@@ -750,10 +793,10 @@ function modelSearchHtml(){
  }).join("");
  return '<div class="quickchips"><span class="qlabel">常用：</span>'+quick+"</div>"+
   '<div class="searchwrap"><input id="pkModelSearch" type="text" autocomplete="off" '+
-  'placeholder="搜模型名或厂家，例如 flash、通义、glm…点选添加；搜不到回车作自定义" aria-label="搜索并添加模型">'+
+  'placeholder="搜索模型名或厂商，例如 flash、通义、glm，点选添加；搜不到可回车自定义" aria-label="搜索并添加模型">'+
   '<div class="modelresults" id="modelResults" hidden></div></div>'+
   '<div class="taglist" id="modelTags" aria-live="polite"></div>'+
-  '<p class="permhint">点常用里的国产四家会先筛出该家模型，再点具体型号；Claude、GPT 点一下直接添加。日常档、强力档可以都加。</p>';
+  '<p class="permhint">点击常用国产厂商可先筛选该厂商模型，再选择具体型号；Claude、GPT 可点击直接添加。经济档与高性能档可同时添加。</p>';
 }
 function modelMatches(q){
  q=q.trim().toLowerCase();if(!q)return [];
@@ -792,17 +835,17 @@ function addModelTag(label){
 }
 /* 按勾选的权限粗估安全等级提示（最终 A/B/C 还要看维护与来源） */
 function permHint(sel){
- if(!sel.length)return "还没勾权限。先选大类、再勾小类，漏勾比多勾更坑抄的人；真的一项都不占，就选「文件」大类、勾「只读你粘贴的文字」。";
+ if(!sel.length)return "还没勾权限。先选大类、再勾选小类，漏勾比多勾对套用者更不利；真的一项都不占，就选「文件」大类、勾「只读你粘贴的文字」。";
  var max=0,extreme=false;
  sel.forEach(function(s){
   if(s.lv>max)max=s.lv;
   if(["删除文件","访问工作区外文件","读取账号登录态 / Cookie","上传文件 / 向外部发送数据"].indexOf(s.n)>=0)extreme=true;
  });
  var head="已勾 "+sel.length+" 项权限。";
- if(max<=1)return head+"全是低权限，按权限粗估偏 A · 低风险，萌新也能抄。";
- if(max===2)return head+"含中权限，按权限粗估偏 B · 看权限装，抄的人装前看清给的是哪个文件夹。";
- if(extreme)return head+"含删文件 / 工作区外 / 账号登录态 / 向外发数据这类高权限，按权限粗估偏 C · 慎装：发布说明里要写清为什么非要不可，萌新绕开。";
- return head+"含高权限，按权限粗估至少 B · 看权限装，逐项确认再装；写清每项高权限是干什么用的。";
+ if(max<=1)return head+"全是低权限，按权限粗估偏 A · 低风险，新人也可套用。";
+ if(max===2)return head+"含中权限，按权限粗估偏 B · 查看权限后安装，套用者装前看清给的是哪个文件夹。";
+ if(extreme)return head+"含删文件 / 工作区外 / 账号登录态 / 向外发数据这类高权限，按权限粗估偏 C · 谨慎安装：发布说明里要写清为什么非要不可，新人绕开。";
+ return head+"含高权限，按权限粗估至少 B · 查看权限后安装，逐项确认再装；写清每项高权限是干什么用的。";
 }
 function checkedPerms(){
  var els=document.querySelectorAll(".pk-perm:checked"),out=[];
@@ -824,330 +867,432 @@ function updatePickSummary(){
   var extra=custom&&custom.value.trim()?"另有自定义权限："+custom.value.trim()+"。":"";
   ps.innerHTML="<b>安全等级提示（按权限粗估）：</b>"+esc(permHint(checkedPerms()))+(extra?" "+esc(extra):"");
  }
+ var fp=document.getElementById("formProg");
+ if(fp){
+  var v=function(id){var el=document.getElementById(id);return el?el.value.trim():"";};
+  var doneN=[v("pkName"),v("pkPlugins"),selectedModels.length?"1":"",
+    (checkedPerms().length||v("pkPermCustom"))?"1":""].filter(Boolean).length;
+  fp.innerHTML="必填项进度：<b>"+doneN+" / 4</b>（配置包名字、插件清单、作者用的模型、权限说明）"+
+    (doneN===4?"，已齐全，可生成发布说明。":"");
+ }
  if(ms){
   ms.innerHTML=selectedModels.length
-   ?("<b>作者用的模型（推荐，非要求）：</b>"+esc(selectedModels.join("、"))+"。抄的人用自己的模型也行。")
-   :"还没选模型。在上面搜一下点选添加（日常档、强力档可以都加），用 Claude、GPT 这类不在库里的，输入后回车作自定义添加。";
+   ?("<b>作者用的模型（推荐，非要求）：</b>"+esc(selectedModels.join("、"))+"。套用者用自己的模型也行。")
+   :"尚未选择模型。请在上方搜索并点选添加（经济档与高性能档可同时添加）；Claude、GPT 等不在模型库中的，输入后回车自定义添加。";
  }
 }
 function screenAdvanced(){
 selectedModels=[];
-return card("资深路线 · 贡献","你的配置，值得被抄",
-"资深这一层和另外两层互相供养：你晒一套配好的配置，入门的人直接抄，萌新少走弯路。先把框架摆好，投稿通道随后接上。")+
+return card("资深路线 · 贡献","你的配置，值得分享",
+"发布一套已配置完成的方案，入门用户可直接套用，新人用户可减少试错。投稿通道后续接入。")+
 '<section class="card"><h2>发布自己的配置包</h2>'+
-'<p class="lead">填下面几项，生成一份发布说明。复制发给你的 DSH 或贴到仓库里，就是一次投稿的底稿。带星的是必填；模型搜一下点选添加，权限先选大类再勾小类，不用全摊开慢慢找。</p>'+
-'<div class="fieldrow"><div class="field"><label for="pkName">配置包名字 *</label><input id="pkName" type="text" placeholder="例如：论文狗的深夜套装"></div>'+
+'<p class="lead">填写以下项目后生成发布说明，可复制发送给 DSH 或提交至仓库。带星号的为必填项。</p>'+
+'<p class="formprog" id="formProg">必填项进度：<b>0 / 4</b>（配置包名字、插件清单、作者用的模型、权限说明）</p>'+
+'<div class="fieldrow"><div class="field"><label for="pkName">配置包名字 *</label><input id="pkName" type="text" placeholder="例如：论文写作配置包"></div>'+
 '<div class="field"><label for="pkScene">适用场景 *</label><select id="pkScene"><option>写代码</option><option>写文章</option><option>做研究</option><option>其他</option></select></div></div>'+
-'<div class="field"><label for="pkPlugins">插件清单与设置 *<span class="sub">一行一个，写清名字和来源；只支持特定模型的单独标注原因</span></label><textarea id="pkPlugins" placeholder="插件名 — 来源（商店链接或仓库）&#10;插件名 — 来源"></textarea></div>'+
-'<div class="field"><label for="pkModelSearch">作者用的模型 *<span class="sub">推荐，非要求——抄的人用自己的也行</span></label>'+
+'<div class="field"><label for="pkPlugins">插件清单与设置 *<span class="sub">每行一个，写明名称与来源；仅支持特定模型的应单独标注原因</span></label><textarea id="pkPlugins" placeholder="插件名 — 来源（商店链接或仓库）&#10;插件名 — 来源"></textarea></div>'+
+'<div class="field"><label for="pkModelSearch">作者用的模型 *<span class="sub">推荐，非要求——套用者用自己的也行</span></label>'+
 modelSearchHtml()+
-'<div class="note picksummary" id="modelSummary">还没选模型。在上面搜一下点选添加（日常档、强力档可以都加），用 Claude、GPT 这类不在库里的，输入后回车作自定义添加。</div></div>'+
-'<div class="fieldrow"><div class="field"><label for="pkModelWhy">为什么推荐这个模型<span class="sub">可选，一句话</span></label><input id="pkModelWhy" type="text" placeholder="例如：编码跟得上上下文；用你自己的也行"></div>'+
-'<div class="field"><label for="pkCost">费用区间<span class="sub">按模型分开标，别写死</span></label><input id="pkCost" type="text" placeholder="例如：便宜模型约 ¥0–30/月，强模型约 ¥30–80/月"></div></div>'+
-'<div class="field"><label>权限说明 *<span class="sub">先选大类，再勾小类，别漏；标签是权限轻重</span></label>'+
+'<div class="note picksummary" id="modelSummary">尚未选择模型。请在上方搜索并点选添加（经济档与高性能档可同时添加）；Claude、GPT 等不在模型库中的，输入后回车自定义添加。</div></div>'+
+'<div class="fieldrow"><div class="field"><label for="pkModelWhy">为什么推荐这个模型<span class="sub">可选，一条指令</span></label><input id="pkModelWhy" type="text" placeholder="例如：编码任务中上下文衔接稳定；也可使用自己的模型"></div>'+
+'<div class="field"><label for="pkCost">费用区间<span class="sub">按模型分别标注，不要写死</span></label><input id="pkCost" type="text" placeholder="例如：经济型模型约 ¥0–30/月，高性能模型约 ¥30–80/月"></div></div>'+
+'<div class="field"><label>权限说明 *<span class="sub">先选择大类，再勾选小类，避免遗漏；标签表示权限等级</span></label>'+
 permPickHtml()+
 '<p class="pickcap">自定义权限</p>'+
 '<input id="pkPermCustom" type="text" placeholder="清单里没有的权限填这里，例如：读取某个本地数据库" aria-label="自定义权限">'+
-'<div class="note picksummary" id="permSummary"><b>安全等级提示（按权限粗估）：</b>还没勾权限。先选大类、再勾小类，漏勾比多勾更坑抄的人；真的一项都不占，就选「文件」大类、勾「只读你粘贴的文字」。</div></div>'+
+'<div class="note picksummary" id="permSummary"><b>安全等级提示（按权限粗估）：</b>还没勾权限。先选大类、再勾选小类，漏勾比多勾对套用者更不利；真的一项都不占，就选「文件」大类、勾「只读你粘贴的文字」。</div></div>'+
 '<div id="packOut"></div>'+
 '<button class="big" type="button" data-genpack>生成发布说明</button>'+
-'<p class="hint" style="margin-top:10px">这里只在你眼前生成文字，不上传、不保存。正式投稿通道接上后，这份说明就是投稿表单的底稿。</p></section>'+
-'<section class="card flat"><h2>插件安全评分怎么打</h2>'+
-'<p class="lead">每个推荐插件旁边的安全标注，来自这四项。分数不是拍脑袋，是逐项核出来的。</p>'+
+'<p class="hint" style="margin-top:10px">本页仅在本地生成文本，不上传、不保存。正式投稿通道接入后，该说明可作为投稿表单底稿。</p></section>'+
+ '<section class="card flat">'+fold("插件安全评分方法",
+'<p>每个推荐插件的安全标注依据以下四项，评分由逐项核查结果确定。</p>'+
 '<div class="rows">'+
-'<div class="row"><span><span class="rt">权限范围</span><span class="rd">只读你给的文字最轻；读写指定文件夹中等；全盘、执行命令、要账号的最重</span></span><span class="meta"><b>权重最高</b></span></div>'+
-'<div class="row"><span><span class="rt">更新活跃</span><span class="rd">最近更新过、问题有人回，说明还有人维护</span></span><span class="meta"><b>看日期</b></span></div>'+
-'<div class="row"><span><span class="rt">来源可查</span><span class="rd">商店或公开仓库能找到、作者是谁说得清</span></span><span class="meta"><b>可溯源</b></span></div>'+
-'<div class="row"><span><span class="rt">说明完整</span><span class="rd">要什么权限、为什么要，写在明面上</span></span><span class="meta"><b>不藏着</b></span></div>'+
+'<div class="row"><span><span class="rt">权限范围</span><span class="rd">仅读取所提供文字为最低等级；读写指定文件夹为中等等级；全盘访问、执行命令、要求账号为最高等级</span></span><span class="meta"><b>权重最高</b></span></div>'+
+'<div class="row"><span><span class="rt">更新活跃</span><span class="rd">近期有更新且问题有人回复，说明仍在维护</span></span><span class="meta"><b>看日期</b></span></div>'+
+'<div class="row"><span><span class="rt">来源可查</span><span class="rd">可在商店或公开仓库查到，且作者明确</span></span><span class="meta"><b>可溯源</b></span></div>'+
+'<div class="row"><span><span class="rt">说明完整</span><span class="rd">所需权限及用途均已明确说明</span></span><span class="meta"><b>透明</b></span></div>'+
 "</div>"+
 '<div class="safe">'+
-"<div><b>A · 放心装"+badge("ok","低风险")+"</b>权限轻、有人维护、来源清楚。萌新也能装。</div>"+
-"<div><b>B · 看权限装"+badge("warn","看权限")+"</b>功能需要较大权限，但说得清、查得到。装前看清给的是哪个文件夹。</div>"+
-"<div><b>C · 慎装"+badge("bad","慎装")+"</b>权限重或长期没更新或来源含糊。资深自己判断，萌新绕开。</div></div>"+
-'<div class="do"><span class="tag">你来做</span>想给某个插件补安全标注？复制这句，让 DSH 先把四项查齐，你再下判断。</div>'+
-copyBox("帮我核查这个插件的安全情况：<插件名>。逐项查：要哪些权限、最近一次更新、来源和作者、说明是否写清权限。查完按 A/B/C 给个建议等级并说明理由，先不要安装。","复制这句话",true)+
+"<div><b>A · 可安装"+badge("ok","低风险")+"</b>权限较低、有人维护、来源清楚，新人也可安装。</div>"+
+"<div><b>B · 查看权限后安装"+badge("warn","看权限")+"</b>功能需要较大权限，但用途明确且可查证。安装前请确认授予的是哪个文件夹。</div>"+
+"<div><b>C · 谨慎安装"+badge("bad","慎装")+"</b>权限较重、长期未更新或来源不明确。资深用户自行判断，新人用户不建议安装。</div></div>"+
+'<div class="do"><span class="tag">操作</span>如需为插件补充安全标注，可复制下方指令，由 DSH 先核查四项，再作判断。</div>'+
+copyBox("请核查以下插件的安全情况：<插件名>。请逐项核查所需权限、最近更新时间、来源与作者、说明是否明确列出权限；完成后按 A/B/C 给出建议等级并说明理由，暂不安装。","复制指令",true))+
 "</section>"+
-'<section class="card flat"><h2>高级玩法</h2><div class="rows">'+
-'<button class="row" type="button" data-go="modelSave"><span><span class="rt">多模型分工</span><span class="rd">便宜模型跑日常、强模型攻难处，把分工写进配置包一起晒</span></span><span class="arrow">→</span></button>'+
-'<button class="row" type="button" data-go="store"><span><span class="rt">插件清单与全量商店</span><span class="rd">内置精选清单在面板里；全量商店直达也在那页，淘到好用的核完标注再推荐进来</span></span><span class="arrow">→</span></button>'+
-'<button class="row" type="button" data-go="friend"><span><span class="rt">带萌新走一遍</span><span class="rd">看看萌新路线卡在哪，你的答疑就是下一版卡片</span></span><span class="arrow">→</span></button>'+
-"</div></section>";
+'<section class="card flat">'+fold("进阶功能",'<div class="rows">'+
+'<button class="row" type="button" data-go="modelSave"><span><span class="rt">多模型分工</span><span class="rd">经济型模型跑日常、高性能模型攻难处，把分工写进配置包一并发布</span></span><span class="arrow">→</span></button>'+
+'<button class="row" type="button" data-go="store"><span><span class="rt">插件清单与全量商店</span><span class="rd">内置精选清单位于罗盘内；全量商店入口也在该页，发现合适的插件后，核查标注再推荐加入清单</span></span><span class="arrow">→</span></button>'+
+ '<button class="row" type="button" data-go="friend"><span><span class="rt">陪同新人完成流程</span><span class="rd">查看新人路线中的常见卡点，答疑内容可用于改进后续版本</span></span><span class="arrow">→</span></button>'+
+"</div>")+"</section>";
 }
 
 /* ---------- 插件清单（内置精选，不跳转） ---------- */
 function screenStore(){
-var groups=CATALOG.map(function(g){
- var items=g.items.map(function(pl){
-  return "<li><span><span class=\"pn\">"+pl.n+badge(pl.level,pl.label)+'</span><span class="pd">'+pl.d+"</span></span>"+
-   '<span class="side"><span class="pd">要的权限</span><b style="font-size:13.5px">'+pl.perm+"</b><br>"+
-   '<button class="minicopy" type="button" data-copy="'+attr(installSay(pl.n))+'">复制安装一句话</button></span></li>';
- }).join("");
- return '<p class="groupcap">'+g.scene+"<span>"+g.hint+'</span></p><ul class="plist">'+items+"</ul>";
-}).join("");
-return card("插件清单 · 内置精选","不用跳转，清单就在面板里",
-"外面的商店有几千个插件，还得打开外部网站才能看——萌新连 GitHub 都打不开，跳转等于把人推出门。所以<b>精选清单直接内置在这个面板里</b>：按场景分好，几十个以内，每个都带安全标注。看中哪个，复制一句话发给 DSH，它自己下载装好，全程不打开任何外部网站。",
-'<div class="note"><b>清单怎么更新：</b>随插件版本一起更新；插件也会尝试联网拉一份最新清单，拉不到就用这份内置版，不报错、不白屏。目前是占位示例，真实插件逐项核过权限和维护状态后替换。</div>'+
+var groupList=CATALOG.map(function(g){
+ var items=g.items.map(pluginItem).join("");
+ return '<div data-scene-group="'+g.scene+'"><p class="groupcap">'+g.scene+"<span>"+g.hint+'</span></p><ul class="plist">'+items+"</ul></div>";
+});
+var groups='<div class="fchips" role="group" aria-label="按场景筛选"><span class="flabel">场景：</span>'+
+ ["全部"].concat(CATALOG.map(function(g){return g.scene;})).map(function(sc,i){
+   return '<button class="fchip'+(i===0?" on":"")+'" type="button" data-storefilter="'+sc+'">'+sc+"</button>";
+ }).join("")+"</div>"+groupList.join("");
+return card("插件清单 · 内置精选","无需跳转，清单已内置于罗盘",
+"<b>精选清单已直接内置于罗盘</b>，按场景分类，每项均附安全标注。选择后复制指令发送给 DSH，即可自动安装，无需跳转。",
+fold("清单怎么更新",
+  '<p>外部商店包含数千个插件，且需打开外部网站查看；新人用户可能无法打开 GitHub，跳转会中断流程。因此精选清单内置于罗盘，数量控制在数十个以内，全程无需打开外部网站。</p>'+
+  '<div class="note"><b>清单更新方式：</b>随罗盘版本更新；罗盘也会尝试联网获取最新清单，获取失败时使用内置版本，不报错、不出现空白页。目前为占位示例，真实插件将在逐项核查权限与维护状态后替换。</div>')+
 groups+
-'<button class="big" type="button" data-go="pluginPick">装之前，先看挑插件的规矩</button>')+
-'<section class="card flat"><h2>资深直达</h2>'+
-'<p class="lead">想看全量商店的资深用户，可以直达 dsh-market。<b>需要能打开 GitHub</b>——萌新和入门不用点这个，上面的内置清单就够了。</p>'+
+'<button class="big" type="button" data-go="pluginPick">安装前，先查看插件选择原则</button>')+
+ '<section class="card flat">'+fold("资深直达：全量商店（需要能打开 GitHub）",
+'<p>资深用户可直达 dsh-market 全量商店。<b>需要能够打开 GitHub</b>；新人与入门用户无需使用，上方内置清单即可满足需求。</p>'+
 '<a class="extlink" href="https://github.com/dsh-market/dsh-market" target="_blank" rel="noopener">去 dsh-market 全量商店 ↗</a>'+
-'<p class="hint">在全量商店淘到好用的，核完安全标注，再推荐进内置清单，萌新就也能用上了。</p></section>';
+'<p class="hint">在全量商店发现合适的插件后，核查安全标注，再推荐加入内置清单，新人用户即可使用。</p>')+"</section>";
 }
 
-/* ---------- 萌新路线（主线之一，一步一张卡） ---------- */
+/* ---------- 新人路线（主线之一，分步引导） ---------- */
 function screenFriend(){
-return card("萌新路线 · 一步一张卡","第一次用 DSH？照着走就行",
-"不学概念，先拿成果。全程五步：<b>装好 → 你想怎么开始 → 选任务 → 装插件 → 跑通</b>。第二步有两条路：先充十块马上跑通，或先办自己的 API Key。区别只是顺序，不分高下，最后都汇合到跑通第一个任务。",
+return card("新人路线 · 分步引导","首次使用 DSH，请按步骤操作",
+"无需先学习概念，先取得实际结果。全程共五步，第二步可任选一条路径，最后均汇合至完成首个任务。",
 art("task")+
 '<div class="rows">'+
-'<div class="row"><span><span class="rt">第 1 步 · 装好</span><span class="rd">从官网下载安装 DSH</span></span></div>'+
-'<div class="row"><span><span class="rt">第 2 步 · 你想怎么开始</span><span class="rd">A 先充十块，马上跑通；B 先办自己的 API Key，钱在自己手里。两条路都通</span></span></div>'+
-'<div class="row"><span><span class="rt">第 3 步 · 选第一个任务</span><span class="rd">整理文件 / 写东西 / 查资料，选真想做的</span></span></div>'+
-'<div class="row"><span><span class="rt">第 4 步 · 装需要的插件</span><span class="rd">带安全标注，先看权限再装</span></span></div>'+
-'<div class="row"><span><span class="rt">第 5 步 · 跑通</span><span class="rd">复制一句话发给它，看着它干活</span></span></div>'+
+'<div class="row"><span><span class="rt">第 1 步 · 安装</span><span class="rd">从官网下载并安装 DSH</span></span></div>'+
+'<div class="row"><span><span class="rt">第 2 步 · 选择开始方式</span><span class="rd">A 先充值 10 元立即开始；B 先申请自己的 API 密钥。两条路径均可完成</span></span></div>'+
+'<div class="row"><span><span class="rt">第 3 步 · 选择首个任务</span><span class="rd">整理文件、写作、查资料，选择实际需要的一项</span></span></div>'+
+'<div class="row"><span><span class="rt">第 4 步 · 安装所需插件</span><span class="rd">附安全标注，先查看权限再安装</span></span></div>'+
+'<div class="row"><span><span class="rt">第 5 步 · 完成任务</span><span class="rd">复制一条指令发给它，看着它工作</span></span></div>'+
 "</div>"+
 '<button class="big" type="button" data-go="install">开始第 1 步</button>'+
-'<button class="ghost" type="button" data-go="home">回首页，看看另外两层</button>');
+'<button class="ghost" type="button" data-go="home">返回首页，查看另外两层</button>');
 }
 function screenInstall(){
-return card("萌新路线 · 第 1 步 装好","在电脑上装好 DSH","DSH 是装在你电脑上的 AI 干活工具。只从官网下，别用来路不明的安装包。",
+return card("新人路线 · 第 1 步 安装","在电脑上安装 DSH","DSH 是安装在电脑上的 AI 任务执行工具。请仅从官网下载，不要使用来源不明的安装包。",
 art("window")+
-'<div class="do"><span class="tag">你来做</span>在<b>电脑</b>上打开官网下载页，选你的系统（Windows / Mac），下载、安装、打开。</div>'+
+'<div class="do"><span class="tag">操作</span>在<b>电脑</b>上打开官网下载页，选择对应系统（Windows / Mac），下载、安装并打开。</div>'+
 '<a class="extlink" href="https://www.deepseek.com/download/" target="_blank" rel="noopener">打开 DSH 官网下载页 ↗</a>'+
-'<div class="verify"><b>对一下：</b>DSH 打开了，能看到它的主界面了吗？</div>'+
-'<button class="big" type="button" data-go="startChoice">看到了，下一步</button>'+
-'<button class="ghost" type="button" data-help>没看到，帮我看看</button>'+
+'<div class="verify"><b>确认：</b>DSH 是否已打开并显示主界面？</div>'+
+'<button class="big" type="button" data-go="startChoice">已确认显示，继续</button>'+
+'<button class="ghost" type="button" data-help>未看到，查看处理方法</button>'+
 (S.helpOpen?faq([
-"<b>下载很慢或失败：</b>换个网络再试，或者稍等一会儿，安装包不小。",
-"<b>系统不支持：</b>桌面版对系统版本有要求，老系统可能装不上。先确认系统版本，再决定要不要升级。",
-"<b>装完打不开：</b>重启一次电脑再开；还不行就卸载重装，认准官网那一份。",
-"<b>分不清下了哪个：</b>聊天用的 DeepSeek App 和干活用的 DSH 不是一回事，要下的是 DSH。"]):""));
+"<b>下载缓慢或失败时：</b>请更换网络后重试，或稍后再试；安装包体积较大。",
+"<b>系统不支持时：</b>桌面版对系统版本有要求，旧系统可能无法安装。请先确认系统版本，再决定是否升级。",
+"<b>安装后无法打开时：</b>请重启电脑后再次打开；如仍无效，请卸载后重新安装官网版本。",
+"<b>无法区分下载版本时：</b>用于聊天的 DeepSeek App 与用于执行任务的 DSH 不同，应下载 DSH。"]):""));
 }
 
 function screenStartChoice(){
-return card("萌新路线 · 第 2 步 你想怎么开始","你想怎么开始？",
-"两条路都通，<b>区别只是顺序，不分高下</b>。一条先尝到成果再说，一条先把钱和 Key 攥在自己手里。最后都汇合到同一件事：跑通你的第一个任务。",
+return card("新人路线 · 第 2 步 选择开始方式","请选择开始方式",
+"两条路径均可完成，<b>区别仅在于顺序</b>，最后均汇合至完成首个任务。",
 '<div class="choices">'+
-'<button class="choice" type="button" data-path="charge" data-go="charge"><span class="t">A · 先充十块，马上跑通</span><span class="d">在 DSH 里直接充 10 元，一分钟的事，不用注册别的平台。适合想先看看它到底能干什么的人。以后想办自己的 Key，随时能办。</span><span class="go">走这条 →</span></button>'+
-'<button class="choice" type="button" data-path="key" data-go="apiPick"><span class="t">B · 先办自己的 API Key</span><span class="d">不想直接充钱，就先去官方平台办一张自己的饭卡：注册、实名、小额充值、创建 Key，再填回 DSH。多走几步，但钱在你自己的平台账户里，以后换工具、换模型都能接着用。</span><span class="go">走这条 →</span></button>'+
-"</div>"+
-'<div class="note"><b>选错了没关系。</b>充了钱以后照样能办 Key；办了 Key 就不用再在 DSH 里充钱。随时点「上一步」回来换一条。</div>');
+'<button class="choice" type="button" data-sel data-target="charge" data-path="charge" data-label="已选择 A 路，继续充值"><span class="t">A · 先充值 10 元，立即开始使用</span><span class="d">在 DSH「设置 → 账号与余额」直接充值 10 元，约需一分钟。适合希望先了解其功能的用户。</span><span class="go">选择此路径 →</span></button>'+
+'<button class="choice" type="button" data-sel data-target="apiPick" data-path="key" data-label="已选择 B 路，继续申请 API 密钥"><span class="t">B · 先申请自己的 API 密钥</span><span class="d">前往官方平台申请自己的 API 密钥，再填回 DSH。步骤较多，但费用由本人账户承担。</span><span class="go">选择此路径 →</span></button>'+
+ "</div>"+
+'<button class="big" type="button" id="selGo" data-selgo hidden>已选择，继续</button>'+
+fold("详细说明：两条路径的区别",
+  '<p><b>A 先充值 10 元：</b>无需注册其他平台，可先完成首个任务。之后仍可随时申请自己的 API 密钥。</p>'+
+  '<p><b>B 先申请 API 密钥：</b>注册、实名、小额充值、创建 密钥，再填回 DSH（设置 → 模型 →「+ 添加模型提供商」）。钱在你自己的平台账户里，以后换工具、换模型都能接着用。</p>')+
+'<div class="note"><b>选择后仍可调整。</b>充值后仍可申请 API 密钥；办了 密钥 就不用再在 DSH 里充值。随时点「上一步」回来换一条。</div>');
 }
 function screenCharge(){
-return card("萌新路线 · A 路 先充钱","先充十块钱","AI 干活要吃饭。DSH 打开就能直接充，<b>不用先办什么 Key</b>。十块钱够你玩很久。",
+return card("新人路线 · A 路 先充值","先充值 10 元","模型运行需要消耗额度。DSH 可直接充值，<b>无需先申请 API 密钥</b>。10 元可使用较长时间。",
 art("wallet")+
-'<div class="do"><span class="tag">你来做</span>在 DSH 里找到<b>充值 / 余额</b>（一般在账户或设置里），充 <b>10 元</b>。</div>'+
-'<div class="verify"><b>对一下：</b>余额那里显示出钱了吗？</div>'+
-'<button class="big" type="button" data-go="task">看到余额了，下一步</button>'+
-'<button class="ghost" type="button" data-path="key" data-go="apiPick">不想直接充钱？改走 B 路，先办自己的 Key</button>'+
-'<button class="ghost" type="button" data-help>没看到，帮我看看</button>'+
+dshKeyPath("balance")+
+'<div class="do"><span class="tag">操作</span>按上方路径进入<b>「账号与余额」</b>，充值 <b>10 元</b>。</div>'+
+'<div class="verify"><b>确认：</b>余额是否已显示？</div>'+
+'<button class="big" type="button" data-go="task">已确认余额，继续</button>'+
+'<button class="ghost" type="button" data-path="key" data-go="apiPick">不想直接充值？改走 B 路，先申请自己的 API 密钥</button>'+
+'<button class="ghost" type="button" data-help>未看到，查看处理方法</button>'+
 (S.helpOpen?faq([
-"<b>找不到充值入口：</b>先点头像或「设置」，找「账户 / 余额 / 充值」这几个词。",
-"<b>充了但余额没变：</b>等一分钟，关掉 DSH 重新打开再看。",
-"<b>充多少合适：</b>第一次就 10 元。用完再充，别一次充太多。",
-"<b>怕乱扣费：</b>它干活才花钱，不用的时候不花。余额随时能看。"]):""));
+"<b>找不到充值入口时：</b>左下角头像 /「更多」→「设置」→ 左侧第一项「账号与余额」，充值看余额都在那里。网页端界面略有不同，以桌面端为准。",
+"<b>充值后余额未变化时：</b>请等待一分钟，关闭 DSH 后重新打开查看。",
+"<b>充值金额建议：</b>首次建议充值 10 元，用完后再充值，不要一次充值过多。",
+"<b>担心异常扣费时：</b>执行任务时才产生费用，未使用时不产生费用，余额可随时查看。"]):""));
 }
 function screenTask(){
 var btns=Object.keys(TASKS).map(function(k){
-return '<button class="choice" type="button" data-task="'+k+'"><span class="t">'+TASKS[k].name+'</span><span class="d">'+TASKS[k].desc+"</span></button>";
+return '<button class="choice" type="button" data-sel data-target="plugin" data-task="'+k+'" data-label="已选择，继续"><span class="t">'+TASKS[k].name+'</span><span class="d">'+TASKS[k].desc+"</span></button>";
 }).join("");
-return card(S.path==="key"?"萌新路线 · 两条路汇合":"萌新路线 · 第 3 步 选任务","先让它帮你干一件小事",(S.path==="key"?"饭卡办好、Key 也填进 DSH 了——<b>两条路在这里汇合</b>。":"")+"不学概念，先拿成果。选一个你<b>真的想做</b>的，后面都围着它走。",
-art("task")+'<div class="choices">'+btns+"</div>");
+return card(S.path==="key"?"新人路线 · 两条路径汇合":"新人路线 · 第 3 步 选择任务","先完成一项实际任务",(S.path==="key"?"API 密钥办好、密钥 也填进 DSH 了——<b>两条路在这里汇合</b>。":"")+"无需先学习概念，先取得实际结果。请选择一项<b>实际需要完成</b>的任务，后续步骤将围绕该任务展开。",
+art("task")+'<div class="choices">'+btns+"</div>"+
+'<button class="big" type="button" id="selGo" data-selgo hidden>已选择，继续</button>');
 }
 function screenPlugin(){
 var t=TASKS[S.task||"files"];
-return card("萌新路线 · 第 4 步 装插件","给「"+t.name+"」配个帮手","插件就是给 DSH 加本事的小工具。只装需要的，别贪多。推荐的已经内置在这个面板里，<b>不用打开任何外部网站</b>——复制一句话，DSH 自己装。先看安全标注，再决定装不装。",
+return card("新人路线 · 第 4 步 安装插件","给「"+t.name+"」配置插件","仅安装所需插件，不要一次安装过多。推荐插件已内置于罗盘，<b>无需打开外部网站</b>；请先查看安全标注，再决定是否安装。",
 art("shield")+
 '<div class="safe">'+
-"<div><b>"+t.plugin+badge("warn","看权限")+"</b>它要的权限："+t.perm+"。<br>"+t.safe+"</div>"+
-"<div><b>挑插件的三条规矩"+badge("ok","照着挑")+"</b>最近更新过、用的人多、说明写得清楚。三条占两条，再装。内置清单里的都先筛过。</div>"+
-"<div><b>这几类先别装"+badge("bad","躲开")+"</b>要你账号密码的、要全盘权限的、来路不明的。萌新阶段一律绕开。</div></div>"+
-'<div class="do"><span class="tag">你来做</span>复制下面这句话，粘贴给你的 DSH。它先告诉你要什么权限，你点头它才装。</div>'+
-copyBox(installSay(t.plugin),"复制安装一句话",true)+
-'<div class="verify"><b>对一下：</b>它装完了，并告诉你插件列表里能看到这个插件了吗？</div>'+
-'<button class="big" type="button" data-go="run">装好了，下一步</button>'+
-'<button class="ghost" type="button" data-go="store">想看看别的？打开内置插件清单</button>'+
-'<button class="ghost" type="button" data-go="run">先不装，直接跑任务</button>'+
-faq(["<b>清单里看花眼：</b>就装上面推荐的这一个，别的不用看。以后熟了再逛清单。",
-"<b>装完没反应：</b>关掉 DSH 重新打开，很多插件重启后才生效。",
+"<div><b>"+t.plugin+badge("warn","看权限")+"</b>所需权限："+t.perm+"。<br>"+t.safe+"</div></div>"+
+fold("插件选择原则与底线，查看详情",
+  '<div class="safe">'+
+  "<div><b>插件选择三项原则"+badge("ok","推荐标准")+"</b>近期有更新、用户较多、说明清楚，满足其中两项再安装。内置清单已预先筛选。</div>"+
+  "<div><b>以下类型暂不安装"+badge("bad","不建议安装")+"</b>要求账号密码、要求全盘权限、来源不明的插件，新人阶段一律不应安装。</div></div>")+
+'<div class="do"><span class="tag">操作</span>复制下方指令并粘贴到 DSH。DSH 会先说明所需权限，待你确认后再安装。</div>'+
+copyBox(installSay(t.plugin),"复制安装指令",true)+
+'<div class="verify"><b>确认：</b>插件是否已安装完成，并已显示在插件列表中？</div>'+
+'<button class="big" type="button" data-go="run">已完成安装，继续</button>'+
+'<button class="ghost" type="button" data-go="store">如需查看其他插件，可打开内置插件清单</button>'+
+'<button class="ghost" type="button" data-go="run">暂不安装插件，直接执行任务</button>'+
+faq(["<b>清单内容较多时：</b>仅安装上方推荐的插件即可，熟悉后再浏览完整清单。",
+"<b>装完没反应：</b>关闭 DSH 重新打开，很多插件重启后才生效。",
 "<b>拿不准安不安全：</b>那就先不装。跳过这步，任务照样能跑。"]));
 }
 function screenRun(){
 var t=TASKS[S.task||"files"];
-return card("萌新路线 · 第 5 步 跑通","把这句话发给它","复制下面这句，粘贴到 DSH 里发出去。然后看着它干活就行。",
-art("play")+copyBox(t.prompt,"复制这句话",true)+
-'<div class="verify"><b>对一下：</b>它回复了，或者开始干活了吗？</div>'+
-'<button class="big" type="button" data-go="grad">它动起来了！</button>'+
-'<button class="ghost" type="button" data-help>没动静，帮我看看</button>'+
+return card("新人路线 · 第 5 步 完成任务","将指令发送给 DSH","复制下方指令，粘贴到 DSH 并发送，随后查看执行过程。",
+art("play")+copyBox(t.prompt,"复制指令",true)+
+'<div class="verify"><b>确认：</b>DSH 是否已回复或开始执行？</div>'+
+'<button class="big" type="button" data-go="grad">已开始执行，继续</button>'+
+'<button class="ghost" type="button" data-help>未开始执行，查看处理方法</button>'+
 (S.helpOpen?faq([
-"<b>完全没反应：</b>先看余额还有没有，再看网络。两个都正常，关掉重开再发一次。",
-"<b>回复看不懂：</b>直接回它一句「说人话，一步步告诉我」，它会换说法。",
-"<b>它要删文件 / 改东西：</b>先停。让它先列方案、你确认，它再动手。这是好习惯，记住。",
-"<b>结果不满意：</b>把哪里不对告诉它，让它改。来回两三轮很正常。"]):""));
+"<b>完全无响应时：</b>请先检查余额与网络；如均正常，请关闭后重新打开再发送。",
+"<b>回复看不懂：</b>直接回它一句「请用通俗的语言逐步说明」，它会换说法。",
+"<b>它要删文件 / 改东西：</b>先停。让它先列方案、你确认，它再执行。这是好习惯，记住。",
+"<b>结果不符合要求时：</b>请指出具体问题并要求修改，通常需要两至三轮调整。"]):""));
 }
 function screenGrad(){
 var t=TASKS[S.task||"files"];
 var d=new Date();
 var date=d.getFullYear()+" 年 "+(d.getMonth()+1)+" 月 "+d.getDate()+" 日";
-return '<section class="grad"><p class="kicker">结业卡</p><h1 tabindex="-1">你已经会用 DSH 了</h1><ul>'+
-"<li>"+check()+"<span>装好了 DSH</span></li>"+
-"<li>"+check()+"<span>"+(S.path==="key"?"办了自己的 API Key，钱在自己手里":"充了钱，知道它干活要吃饭")+"</span></li>"+
-"<li>"+check()+"<span>选了第一个任务："+t.name+"</span></li>"+
-"<li>"+check()+"<span>知道插件要看权限，不乱装</span></li>"+
-"<li>"+check()+"<span>亲手跑通了第一个任务</span></li></ul>"+
-'<p class="date">'+date+" · 截图发群里，显摆一下</p></section>"+
+return '<section class="grad"><p class="kicker">完成记录</p><h1 tabindex="-1">你已完成 DSH 首次使用</h1><ul>'+
+"<li>"+check()+"<span>已安装 DSH</span></li>"+
+"<li>"+check()+"<span>"+(S.path==="key"?"已申请自己的 API 密钥，费用由本人账户承担":"已充值，知道它工作要吃饭")+"</span></li>"+
+"<li>"+check()+"<span>已选择首个任务："+t.name+"</span></li>"+
+"<li>"+check()+"<span>已了解插件权限审查要求</span></li>"+
+"<li>"+check()+"<span>已完成首个任务</span></li></ul>"+
+'<p class="date">'+date+" · 可截图分享</p></section>"+
 (S.path==="key"
-?'<section class="card"><p class="lead">你走的是先办 Key 这条路，饭卡已经在手里了。接下来进<b>入门路线</b>，抄一套现成的配置，把插件配齐。</p>'+
-'<button class="big" type="button" data-go="beginner">进入门路线，一键抄配置</button>'+
-'<button class="ghost" type="button" data-go="store">去内置插件清单逛逛</button></section>'
-:'<section class="card"><p class="lead">接下来两条路，选一条：办一张<b>自己的饭卡</b>（API Key），以后换工具、换模型都用得上；或者进<b>入门路线</b>，抄一套现成的配置。</p>'+
-'<button class="big" type="button" data-go="apiIntro">办我的饭卡</button>'+
-'<button class="ghost" type="button" data-go="beginner">进入门路线，一键抄配置</button></section>');
+?'<section class="card"><p class="lead">你已通过 B 路申请 API 密钥。接下来可进入<b>入门路线</b>，套用现成配置并完善插件组合。</p>'+
+'<button class="big" type="button" data-go="beginner">进入入门路线，套用配置</button>'+
+'<button class="ghost" type="button" data-go="store">查看内置插件清单</button></section>'
+:'<section class="card"><p class="lead">接下来可选择：申请<b>自己的 API 密钥</b>，之后更换工具或模型仍可使用；或进入<b>入门路线</b>，套用现成配置。</p>'+
+'<button class="big" type="button" data-go="apiIntro">申请我的 API 密钥</button>'+
+'<button class="ghost" type="button" data-go="beginner">进入入门路线，套用配置</button></section>');
 }
 
-/* ---------- API Key 矩阵（十三家国产官方平台全对齐） ---------- */
+/* DSH 桌面端真实路径（博士桌面端实测）：总览与每家「填回 DSH」统一引用这一条，
+   不用截图原图。p 传入时高亮这家该走的那一支。 */
+function dshKeyPath(mode,p){
+  if(mode==="balance"){
+    return '<div class="keypath" aria-label="DSH 桌面端充值与余额路径">'+
+      '<p class="kp-title">充值与余额查看位置<span>桌面端为准</span></p>'+
+      '<div class="kp-flow kp-flow3">'+
+      '<span class="kp-step"><span class="kp-n">1</span>左下角头像 /「更多」</span>'+
+      '<span class="kp-step"><span class="kp-n">2</span>设置</span>'+
+      '<span class="kp-step hot"><span class="kp-n">3</span>账号与余额</span>'+
+      "</div>"+
+      fold("与填写 API 密钥的「模型」页位置不同，查看详情",
+        '<p class="kp-pathdetail">第 1 步位于 DSH 主界面左下角；第 2 步打开设置弹窗；第 3 步为设置左侧第一项。</p>'+
+        '<p class="kp-foot">充值、看还剩多少，都去<b>「账号与余额」</b>；填写其他厂商密钥不在此处，而在设置左侧的<b>「模型」</b>里。网页端界面略有不同，以桌面端为准。</p>')+
+      "</div>";
+  }
+  var isDeepSeek=!!(p&&p.name==="DeepSeek");
+  var otherName=p&&!isDeepSeek?p.name:"通义、智谱、Kimi、豆包等其他厂商";
+  var branchTitle=mode==="fill"
+    ?(isDeepSeek?"当前厂商 DeepSeek：点已有入口的「编辑」填 密钥，查看详情双分支"
+                :"当前厂商 "+esc(p.name)+"：点「+ 添加模型提供商」填 密钥，查看详情双分支")
+    :"DeepSeek 与其他厂商的填写方式，查看详情";
+  return '<div class="keypath" aria-label="DSH 桌面端填写 API 密钥 的路径">'+
+    '<p class="kp-title">'+(mode==="fill"?"填回 DSH：按此路径操作":"填写位置：API 密钥应填入何处")+'<span>桌面端为准</span></p>'+
+    '<div class="kp-flow">'+
+    '<span class="kp-step"><span class="kp-n">1</span>左下角头像 /「更多」</span>'+
+    '<span class="kp-step"><span class="kp-n">2</span>设置</span>'+
+    '<span class="kp-step hot"><span class="kp-n">3</span>左侧「模型」</span>'+
+    '<span class="kp-step"><span class="kp-n">4</span>认「填入各提供商的 API 密钥…」</span>'+
+    "</div>"+
+    fold(branchTitle,
+      '<p class="kp-pathdetail">路径细节：第 1 步位于 DSH 主界面左下角；第 2 步打开设置弹窗；第 3 步位于设置弹窗左侧；第 4 步看到「填入各提供商的 API 密钥即可使用其模型」，即为正确页面。</p>'+
+      '<div class="kp-branches">'+
+      '<div class="kp-branch'+(isDeepSeek?" on":"")+'"><b>'+(isDeepSeek?"当前厂商 · DeepSeek":"DeepSeek 密钥")+'</b>'+
+        '页面上已有 <span class="ui">DeepSeek 账号</span> 和 <span class="ui">DeepSeek API</span> 两行；填写密钥时点击 <span class="ui">DeepSeek API</span> 行右侧的 <span class="ui">「编辑」</span>，粘贴密钥并保存。</div>'+
+      '<div class="kp-branch'+(p&&!isDeepSeek?" on":"")+'"><b>'+(p&&!isDeepSeek?"当前厂商 · "+esc(p.name):"其他厂商的模型")+'</b>'+
+        '滚动至页面底部，点击 <span class="ui">「+ 添加模型提供商」</span>，选择 <span class="ui">'+esc(otherName)+'</span>，填写该厂商密钥并保存。名称旁出现<span class="greendot" aria-hidden="true"></span>绿点表示已启用；自定义模型行还可点击「编辑」修改、「删除」删除。</div>'+
+      "</div>"+
+      '<p class="kp-foot">充值、看余额不在这一页：去设置左侧第一项<b>「账号与余额」</b>。网页端界面略有不同，以桌面端为准；找不到时请认准<b>「设置 → 模型」</b>这两个词。</p>')+
+    "</div>";
+}
+
+/* ---------- API 密钥 矩阵（十三家国产官方平台全对齐） ---------- */
 function screenApiChoose(){
 var needs=[
-["第一次办，想省心","deepseek","和 DSH 同一家，便宜档 deepseek-flash 日常够用，谷时半价"],
-["性价比，日常干活为主","qwen","qwen3.8-flash 约 ¥0.8/¥2.7，无峰谷价；腾讯 Hy4 flash、阶跃 step-3.5-flash 也便宜"],
-["零成本先试水","glm","智谱有免费档；商汤公测免费、星火小模型限时免费、腾讯和百川有新用户赠额"],
+["首次申请，希望流程简便","deepseek","与 DSH 为同一厂商，经济档 deepseek-flash 日常足够，谷时半价"],
+["性价比，日常工作为主","qwen","qwen3.8-flash 约 ¥0.8/¥2.7，无峰谷价；腾讯 Hy4 flash、阶跃 step-3.5-flash 价格也较低"],
+["零成本先试用","glm","智谱有免费档；商汤公测免费、星火小模型限时免费、腾讯和百川有新用户赠额"],
 ["长文档，整篇喂进去问","deepseek","deepseek-flash 1M 上下文；Kimi K3.1 Pro 也强但贵，MiniMax M4 也是 1M"],
 ["写代码 / 跑 Agent","doubao","豆包 Seed-Evolving 官方定位代码与 Agent，约 ¥3/¥15；阶跃 step-5、智谱 GLM 也可以"],
-["复杂推理，难活下结论","deepseek","V4-Pro 谷时约 ¥4.5/¥13.5 是旗舰低价档，错峰用；通义 Qwen4-Max、GLM-5.4 也强"],
-["中文写作、联网搜索","wenxin","文心是长项，注意通用 Key 和 TokenPlan 订阅 Key 别混"],
+["复杂推理，复杂任务下结论","deepseek","V4-Pro 谷时约 ¥4.5/¥13.5 是旗舰低价档，错峰用；通义 Qwen4-Max、GLM-5.4 也强"],
+["中文写作、联网搜索","wenxin","文心是长项，注意通用 密钥 和 TokenPlan 订阅 密钥 请勿混淆"],
 ["语音、多模态","spark","星火和 MiniMax 是长项；星火还有免费小模型"],
-["医疗场景","baichuan","百川现在主攻医疗，通用干活别首选它"],
-["已经下线，别办","yi","零一万物已停个人 API，旧教程别再跟"]];
-var needRows=needs.map(function(n){var p=PROVIDERS[n[1]];
+["医疗场景","baichuan","百川目前主攻医疗，通用场景不建议首选"],
+["已经下线，请勿申请","yi","零一万物已停止个人 API，不应再按旧教程操作"]];
+var needRowList=needs.map(function(n){var p=PROVIDERS[n[1]];
 return '<button class="row" type="button" data-provider="'+n[1]+'"><span><span class="rt">'+n[0]+" → "+p.name+'</span><span class="rd">'+n[2]+'</span></span><span class="arrow">→</span></button>';
-}).join("");
+});
 var allRows=Object.keys(PROVIDERS).map(function(k){var p=PROVIDERS[k];
-var ms=p.closed?"已停个人 API，别办":p.models.map(function(m){return m.tier+" "+m.name+"（"+m.price+"）";}).join("；");
+var ms=p.closed?"已停止个人 API，请勿申请":p.models.map(function(m){return m.tier+" "+m.name+"（"+m.price+"）";}).join("；");
 return '<button class="row" type="button" data-provider="'+k+'"><span><span class="rt">'+p.name+'</span><span class="rd">'+p.tag+" · "+ms+'</span></span><span class="arrow">→</span></button>';
 }).join("");
-return card("API Key · 怎么选","十三家，怎么选不纠结",
-"先说口诀：<b>带 Flash / Lite / Turbo / Air 的是便宜日常档，带 Pro / Max 的是强力档。</b>日常先用便宜档跑通，难活才切强力档。办一张就够，别十三家全办。价格是每百万 tokens 输入 / 输出量级，2026 年 12 月 19 日核实自官方页面，以官网为准，模型会更新。只走官方入口，不推第三方中转。",
-"<h2>按需求选家</h2><div class=\"rows\">"+needRows+"</div>"+
-"<h2>十三家全表（点一家进它的教程）</h2><div class=\"rows\">"+allRows+"</div>"+
-'<div class="note"><b>标「待核实」的别当承诺：</b>免费额度、限流、个别旗舰价格没在官方页面核实到的，教程里都标了待核实，以你打开平台时看到的为准。核实不到的，我们不编。</div>'+
-'<button class="big" type="button" data-go="apiPick">选好了，去办</button>');
+return card("API 密钥 · 选择方法","十三家平台如何选择",
+"先说明选档原则：<b>带 Flash / Lite / Turbo / Air 的是经济档档，带 Pro / Max 的是高性能档。</b>日常先用经济档跑通，复杂任务才切高性能档。申请一个即可，无需在十三家全部申请。",
+fold("详细说明：价格口径与官方入口",
+  '<p>价格为每百万 tokens 输入/输出量级，2026 年 12 月 19 日核实自官方页面，以官网为准，模型可能更新。仅使用官方入口，不推荐第三方中转。</p>')+
+dshKeyPath("overview")+
+"<h2>按需求选择平台</h2><div class=\"rows\">"+needRowList.slice(0,3).join("")+"</div>"+
+fold("按需求选择平台 · 其余 "+(needRowList.length-3)+" 种情况",
+  '<div class="rows">'+needRowList.slice(3).join("")+"</div>")+
+fold("十三家完整列表 · 点击进入对应教程",
+  '<div class="rows">'+allRows+"</div>"+
+  '<div class="note"><b>标注「待核实」的内容不构成承诺：</b>免费额度、限流及个别旗舰价格如未在官方页面核实，教程中均标注待核实，以打开平台时显示为准。无法核实的信息不作推测。</div>')+
+'<button class="big" type="button" data-go="apiPick">已选定，前往申请</button>');
 }
 function screenApiIntro(){
-return card("API Key · 办饭卡","Key，就是你的饭卡","API Key 是一串字符，等于「花钱权限」。谁拿着它，谁就能用你的钱让 AI 干活。所以：<b>自己办、自己保管、不外泄。</b>",
+return card("API 密钥 · 办API 密钥","API 密钥说明","API 密钥是一串字符，代表调用模型的付费权限。<b>应由本人申请、妥善保管，不得外泄。</b>",
 art("key")+
 '<div class="safe">'+
-"<div><b>为什么要办</b>DSH 里充的钱只能在 DSH 里用。自己的饭卡，换工具、换模型、装要 Key 的插件，都能接着用。</div>"+
-"<div><b>要花多少钱</b>小额就行，10 元上下。智谱、商汤、星火还有免费档，腾讯、百川有新用户赠额，可以零成本试。</div>"+
-"<div><b>只走官方</b>下面十三家全是国产官方平台，每家都标了推荐模型：便宜档、强力档、免费档。不用第三方中转站，钱和 Key 都不经别人手。</div></div>"+
-(S.apiFromFriend?'<div class="note"><b>你走的是萌新 B 路：</b>办好 Key、填进 DSH 之后，会回到萌新路线选第一个任务，两条路汇合。</div>':"")+
-'<button class="big" type="button" data-go="apiChoose">先看怎么选（十三家总览）</button>'+
-'<button class="ghost" type="button" data-go="apiPick">心里有数了，直接选一家办</button>');
+"<div><b>申请原因</b>DSH 里充值的金额只能在 DSH 里用。自己的 API 密钥，换工具、换模型、装要 密钥 的插件，都能接着用。</div>"+
+"<div><b>费用说明</b>小额即可，建议 10 元左右。智谱、商汤、星火有免费档，腾讯、百川有新用户赠送额度，可零成本试用。</div>"+
+"<div><b>仅使用官方入口</b>以下十三家均为国产官方平台，每家均标注推荐模型，包括经济档、高性能档与免费档。不要使用第三方中转站，以免费用与密钥经由他人处理。</div></div>"+
+(S.apiFromFriend?'<div class="note"><b>当前为新人 B 路：</b>申请 API 密钥并填入 DSH 后，将返回新人路线选择首个任务，两条路径在此汇合。</div>':"")+
+dshKeyPath("overview")+
+'<button class="big" type="button" data-go="apiChoose">先查看选择方法（十三家总览）</button>'+
+'<button class="ghost" type="button" data-go="apiPick">已了解，直接选择平台申请</button>');
 }
 function screenApiPick(){
-var btns=Object.keys(PROVIDERS).map(function(k){var p=PROVIDERS[k];
-return '<button class="prov" type="button" data-provider="'+k+'"><span class="t">'+p.name+(p.closed?badge("bad","已下线"):"")+'</span><span class="u">'+p.host+'</span><span class="d"><b>'+p.tag+"</b><br>"+p.note+"</span></button>";
-}).join("");
-return card(S.apiFromFriend?"萌新路线 · B 路 先办 Key":"API Key · 选一家",
-S.apiFromFriend?"先办自己的饭卡：选一家":"你想办哪家的饭卡？",
-(S.apiFromFriend?"Key 就是你的饭卡：一串字符，等于花钱权限，自己办、自己保管。":"")+
-"国内模型百花齐放，十三家国产官方平台全对齐，每家一套一步一卡，带推荐模型和常见坑。第一次推荐 <b>DeepSeek</b>（和 DSH 同一家）或<b>智谱</b>（有免费模型）。办一张就够。"+
-(S.apiFromFriend?"<b>办好后填回 DSH，就回到萌新路线跑通第一个任务。</b>":""),
-'<button class="big" type="button" data-go="apiChoose" style="margin-bottom:14px">不知道选哪家？先看怎么选总览</button>'+
-'<div class="providers">'+btns+"</div>"+
-(S.apiFromFriend?'<button class="ghost" type="button" data-go="apiIntro">Key 是什么？先看一分钟说明</button>':""));
+function provBtn(k){var p=PROVIDERS[k];
+var f=[];if(p.free)f.push("free");if(p.closed)f.push("closed");
+if(/代码|Agent/.test(p.tag))f.push("code");
+if(/长文档|长上下文/.test(p.tag))f.push("long");
+if(p.models.some(function(m){return /经济/.test(m.tier);}))f.push("cheap");
+return '<button class="prov" type="button" data-f="'+f.join(" ")+'" data-provider="'+k+'"><span class="t">'+p.name+(p.closed?badge("bad","已下线"):"")+'</span><span class="u">'+p.host+'</span><span class="d"><b>'+p.tag+"</b><br>"+p.note+"</span></button>";
+}
+var rec密钥s=["deepseek","glm","qwen"];
+var rest密钥s=Object.keys(PROVIDERS).filter(function(k){return rec密钥s.indexOf(k)<0;});
+return card(S.apiFromFriend?"新人路线 · B 路 先申请 API 密钥":"API 密钥 · 选择平台",
+S.apiFromFriend?"先申请 API 密钥：选择平台":"请选择申请平台",
+(S.apiFromFriend?"API 密钥是一串字符，代表调用模型的付费权限，由本人申请并妥善保管。":"")+
+"第一次推荐 <b>DeepSeek</b>（和 DSH 同一家）或<b>智谱</b>（有免费模型），通义性价比也稳。申请一个即可。"+
+(S.apiFromFriend?"<b>申请完成后填回 DSH，就回到新人路线跑通第一个任务。</b>":""),
+'<button class="big" type="button" data-go="apiChoose" style="margin:0 0 14px">不确定如何选择？先查看选择总览</button>'+
+dshKeyPath("overview")+
+ '<div class="fchips" role="group" aria-label="按需求筛选平台"><span class="flabel">按需求筛选：</span>'+
+ ["all:全部","free:有免费档","cheap:有经济档","code:写代码 / Agent","long:长文档"].map(function(x){
+   var kv=x.split(":");
+   return '<button class="fchip'+(kv[0]==="all"?" on":"")+'" type="button" data-apifilter="'+kv[0]+'">'+kv[1]+"</button>";
+ }).join("")+'<span class="flabel" id="apiFilterCount"></span></div>'+
+"<h2>推荐先查看这三家</h2>"+
+'<div class="providers">'+rec密钥s.map(provBtn).join("")+"</div>"+
+fold("展开全部十三家 · 其余 "+rest密钥s.length+" 家",
+  '<div class="providers">'+rest密钥s.map(provBtn).join("")+"</div>"+
+  '<p class="hint">十三家国产官方平台完整列出，每家均有分步教程，附推荐模型与常见问题。零一万物已停止个人 API，列表中已标注下线，请勿申请。</p>')+
+(S.apiFromFriend?'<button class="ghost" type="button" data-go="apiIntro">什么是 API 密钥？查看简要说明</button>':""));
 }
 function apiSteps(p){
 var free=!!p.free;
 return [
-{t:"打开官方平台，注册",lead:"只认准这个地址，别从搜索广告里进。",
+{t:"打开官方平台并注册",lead:"请认准该官方地址，不要通过搜索广告进入。",
 body:'<a class="extlink" href="'+p.url+'" target="_blank" rel="noopener">打开 '+p.host+" ↗</a>"+
-'<div class="do"><span class="tag">你来做</span>用手机号或扫码注册 / 登录。已经有账号的，直接登录。</div>',
-verify:"登录进去了，能看到平台首页了吗？",next:"进去了，下一步",
-faq:["<b>验证码收不到：</b>等一分钟再点重发，别连点。","<b>页面打不开：</b>检查地址是不是 "+p.host+"，一个字母都别错。"]},
-{t:"完成实名认证",lead:"国内平台都要实名，不实名后面的充值走不通。用你自己的证件。",
-body:'<div class="do"><span class="tag">你来做</span>在账户 / 个人中心里找「实名认证」，按提示填完。</div>',
-verify:"页面显示「已实名」了吗？",next:"已实名，下一步",
-faq:["<b>找不到入口：</b>点头像，进账户设置里找。","<b>审核要等：</b>多数几分钟。先放一放，通过了再回来接着走。"]},
-{t:free?"先用免费的，充值随意":"小额充值",lead:free?(p.freeText||"这家有免费档或赠额，可以先不充。想充也只充小额。"):"充 10 元上下就够试很久。别一次充太多。",
-body:'<div class="do"><span class="tag">你来做</span>找「充值 / 费用」入口，'+(free?"确认免费额度在，或者小额充一点。":"充 10 元。")+"</div>",
-verify:free?"看到免费额度或余额了吗？":"余额显示出来了吗？",next:"看到了，下一步",
-faq:["<b>充不了：</b>多半是实名没过，回去上一步确认。","<b>怕乱扣：</b>有「额度提醒 / 限额」就打开，给自己设个上限。"]},
-{t:"创建 Key，立刻复制",lead:"这是最关键的一步。多数平台的 Key <b>只完整显示一次</b>，关掉就再也看不到了。",
-body:(p.createNote?'<div class="pit"><b>这家注意：</b>'+p.createNote+"</div>":"")+
-'<div class="do"><span class="tag">你来做</span>找「API Keys / 密钥」页面，点创建，名字就写 <b>dsh</b>。创建完<b>立刻复制</b>，存到密码管理器或只有你看得到的记事里。</div>',
-verify:"Key 复制好、存好了吗？",next:"存好了，下一步",
-faq:["<b>关掉页面找不回了：</b>没关系，删掉这把，重新创建一把。","<b>存哪安全：</b>密码管理器最好。别存聊天记录，别截图发群。"]},
-{t:"把 Key 填进 DSH，选好模型",lead:"饭卡办好了，现在插进 DSH 里。模型先选<b>便宜日常档</b>，难活再切强力档。",
-body:'<div class="do"><span class="tag">你来做</span>打开 DSH，进<b>设置</b>，找「模型 / API Key」那一栏，把刚才复制的 Key 粘贴进去，保存。'+
+'<div class="do"><span class="tag">操作</span>使用手机号或扫码注册/登录；已有账号可直接登录。</div>',
+verify:"是否已登录并进入平台首页？",next:"已完成登录，继续",
+faq:["<b>验证码未收到时：</b>请等待一分钟后重新发送，不要连续点击。","<b>页面无法打开时：</b>请检查地址是否为 "+p.host+"，确保无误。"]},
+{t:"完成实名认证",lead:"国内平台均要求实名认证，未实名将无法充值。请使用本人证件。",
+body:'<div class="do"><span class="tag">操作</span>在账户或个人中心找到「实名认证」，按提示完成填写。</div>',
+verify:"页面是否显示「已实名」？",next:"已完成实名认证，继续",
+faq:["<b>找不到入口：</b>确认像，进账户设置里找。","<b>审核要等：</b>多数几分钟。先放一放，通过了再回来接着走。"]},
+{t:free?"先使用免费额度，充值可选":"小额充值",lead:free?(p.freeText||"这家有免费档或赠额，可以可暂不充值。如需充值，只充小额。"):"充值 10 元左右即可使用较长时间，不要一次充值过多。",
+body:'<div class="do"><span class="tag">操作</span>找到「充值 / 费用」入口，'+(free?"确认免费额度在，或者小额充值。":"充 10 元。")+"</div>",
+verify:free?"是否已看到免费额度或余额？":"余额是否已显示？",next:"已确认显示，继续",
+faq:["<b>无法充值：</b>多半是实名没过，回去上一步确认。","<b>怕乱扣：</b>有「额度提醒 / 限额」就打开，给自己设个上限。"]},
+{t:"创建 API 密钥并立即复制",lead:"此步骤最为关键。多数平台的 API 密钥<b>仅完整显示一次</b>，关闭后将无法再次查看。",
+body:(p.createNote?'<div class="pit"><b>注意事项：</b>'+p.createNote+"</div>":"")+
+'<div class="do"><span class="tag">操作</span>找到「API Keys / 密钥」页面，点击创建，名称填写 <b>dsh</b>。创建后<b>立即复制</b>，并保存至密码管理器或仅本人可见的记录中。</div>',
+verify:"API 密钥是否已复制并保存？",next:"已保存密钥，继续",
+faq:["<b>关闭页面后无法找回时：</b>可删除该密钥并重新创建。","<b>保存位置：</b>建议保存至密码管理器，不要保存在聊天记录中，也不要截图发送至群聊。"]},
+{t:"将 API 密钥填入 DSH 并选择模型",lead:"API 密钥申请完成，现将其填入 DSH。模型先选择<b>经济档</b>，复杂任务再切换至高性能档。",
+body:dshKeyPath("fill",p)+
+'<div class="do"><span class="tag">操作</span>'+(p.name==="DeepSeek"
+  ?'按上方路径进入<b>「模型」</b>页，点击 <b>DeepSeek API</b> 行右侧的<b>「编辑」</b>，粘贴刚才复制的密钥并保存。'
+  :'按上方路径进入<b>「模型」</b>页，滚动至底部点击<b>「+ 添加模型提供商」</b>，选择 <b>'+p.name+'</b>，粘贴刚才复制的密钥并保存。名称旁出现绿点表示已启用。')+
 (p.fillNote||"")+"</div>"+modelsHtml(p),
-verify:"保存成功，没有报错吗？",next:"保存了，下一步",
-faq:["<b>找不到填的地方：</b>界面可能更新过。认准「设置」里和模型、Key 有关的词。","<b>粘贴了但报错：</b>多半是复制时多了空格或少了一截。重新复制，整段粘贴。"]},
-{t:"发一句话，验证饭卡",lead:"通没通，一试就知道。",
-body:copyBox("你好，请只回复四个字：饭卡通了","复制这句话",true)+
-'<div class="do"><span class="tag">你来做</span>把这句发给 DSH，看它回不回。</div>',
-verify:"它回复「饭卡通了」了吗？",next:"通了！",
-faq:["<b>没回复 / 报错：</b>先查余额，再回上一步确认 Key 没填错。","<b>回了但不是这四个字：</b>只要它正常回复，饭卡就是通的。"]},
-{t:"保管好你的饭卡",lead:"最后三条，记住就行。",
+verify:"是否已保存成功、名称旁出现绿点（已启用）且无报错？",next:"已完成保存，继续",
+faq:["<b>找不到填写位置时：</b>请按左下角头像或「更多」→「设置」→ 左侧「模型」进入，页面显示「填入各提供商的 API 密钥即可使用其模型」即为正确页面。DeepSeek 点击已有入口的「编辑」，其他厂商点击底部「+ 添加模型提供商」。网页端略有不同，以桌面端为准。","<b>保存后未出现绿点时：</b>绿点表示已启用。请点击对应行的「编辑」，确认密钥填写正确并已保存，再发送消息测试。","<b>粘贴后报错时：</b>通常是复制时多出空格或缺少字符，请重新复制并完整粘贴。"]},
+{t:"发一条指令，验证 API 密钥",lead:"发送一条消息即可验证是否可用。",
+body:copyBox("你好，请只回复四个字：密钥可用","复制指令",true)+
+'<div class="do"><span class="tag">操作</span>将此消息发送给 DSH，查看是否回复。</div>',
+verify:"DSH 是否回复「密钥可用」？",next:"已完成验证，继续",
+faq:["<b>无回复或报错时：</b>请先查看余额，再返回上一步确认密钥填写无误。","<b>回复内容不同亦可：</b>只要能够正常回复，即表示密钥可用。"]},
+{t:"妥善保管 API 密钥",lead:"最后请确认以下三项。",
 body:'<div class="safe">'+
-"<div><b>不外泄</b>不发群、不截图、不借人。它等于你的钱。</div>"+
-"<div><b>丢了怎么办</b>去平台把这把 Key 删掉，重新创建一把。旧的立刻作废。</div>"+
-"<div><b>盯着余额</b>隔段时间看一眼花费。涨得不对劲，先删 Key 再排查。</div></div>",
-verify:"这三条都记住了吗？",next:"记住了，完成",
-faq:["<b>怀疑泄露了：</b>别犹豫，先删 Key。删了再建，几分钟的事。"]}
+"<div><b>不得外泄</b>不要发送至群聊、不要截图、不要借给他人。密钥等同于付费凭证。</div>"+
+"<div><b>丢了怎么办</b>去平台把这个 API 密钥 删除，重新创建一个。旧的立刻作废。</div>"+
+"<div><b>定期查看余额</b>定期查看费用。如出现异常增长，应先删除 API 密钥，再排查原因。</div></div>",
+verify:"是否已确认以上三项？",next:"已确认，完成",
+faq:["<b>怀疑泄露了：</b>别犹豫，先删 密钥。删了再建，几分钟的事。"]}
 ];
 }
 function screenApi(){
 var p=PROVIDERS[S.provider];
 if(p.closed){
-return card(p.name+" · 已下线","这家已经停了个人 API，别办了",
-p.pit+"列在这里，就是提醒你别踩旧教程的坑。想办饭卡，换一家还在正常开放的官方平台。",
-'<div class="pit"><b>常见坑：</b>网上还有它当年的办 Key 教程，照着走只会白忙。只走官方入口，也别找第三方中转买它的 Key。</div>'+
-'<button class="big" type="button" data-go="apiChoose">看怎么选，换一家</button>'+
-'<button class="ghost" type="button" data-go="apiPick">回十三家列表</button>');
+return card(p.name+" · 已下线","该平台已停止个人 API 服务，请勿申请",
+p.pit+"列在这里，就是提醒你别踩旧教程的坑。想办API 密钥，换一家还在正常开放的官方平台。",
+'<div class="pit"><b>常见问题：</b>网上还有它当年的办 密钥 教程，照着走只会白忙。仅使用官方入口入口，也别找第三方中转买它的 密钥。</div>'+
+'<button class="big" type="button" data-go="apiChoose">查看选择方法，更换平台</button>'+
+'<button class="ghost" type="button" data-go="apiPick">返回十三家列表</button>');
 }
 var steps=apiSteps(p);var st=steps[S.apiStep];
-return card((S.apiFromFriend?"萌新 B 路 · ":"")+p.name+" · 办饭卡 "+(S.apiStep+1)+"/"+steps.length,st.t,st.lead,
-(S.apiStep===0?'<div class="pit"><b>这家的坑，先知道：</b>'+p.pit+"</div>"+modelsHtml(p):"")+
+return card((S.apiFromFriend?"新人 B 路 · ":"")+p.name+" · 办API 密钥 "+(S.apiStep+1)+"/"+steps.length,st.t,st.lead,
+(S.apiStep===0?'<div class="pit"><b>注意事项：</b>'+p.pit+"</div>"+modelsHtml(p,true):"")+
 st.body+
-'<div class="verify"><b>对一下：</b>'+st.verify+"</div>"+
+'<div class="verify"><b>确认：</b>'+st.verify+"</div>"+
 '<button class="big" type="button" data-apinext>'+st.next+"</button>"+
 faq(st.faq));
 }
 function screenApiDone(){
 var p=PROVIDERS[S.provider];
 if(S.apiFromFriend){
-return card("萌新路线 · B 路完成","饭卡办好了，回到萌新路线",
-"你现在有 <b>"+p.name+"</b> 的自己的 Key 了，已经填进 DSH 并验证过。<b>两条路在这里汇合</b>：接下来和先充钱的人走同一条路——选第一个任务，跑通它。",
+return card("新人路线 · B 路完成","API 密钥申请完成，返回新人路线",
+"你现已持有 <b>"+p.name+"</b> 的自己的 密钥 了，已经填进 DSH 并验证过。<b>两条路在这里汇合</b>：接下来和先充值的人走同一条路——选择首个任务并完成。",
 art("key")+
 '<div class="safe">'+
-"<div><b>不用再充钱</b>DSH 干活花的就是你平台账户里的余额，账单在平台那边看。</div>"+
-"<div><b>记住底线</b>Key 不外泄、不截图发群；怀疑泄露就去平台删掉重建。</div></div>"+
-'<button class="big" type="button" data-go="task">选第一个任务，跑通它</button>'+
-'<button class="ghost" type="button" data-go="beginner">先去入门路线看看</button>');
+"<div><b>无需再充值</b>DSH 工作花的就是你平台账户里的余额，账单在平台那边看。</div>"+
+"<div><b>注意事项</b>密钥不得外泄、不要截图发送至群聊；如怀疑泄露，应在平台删除并重新创建。</div></div>"+
+'<button class="big" type="button" data-go="task">选择首个任务并完成</button>'+
+'<button class="ghost" type="button" data-go="beginner">先查看入门路线</button>');
 }
-return card("全部完成","饭卡办好了","你现在有 <b>"+p.name+"</b> 的自己的 Key 了。以后换工具、换模型，这张饭卡都能接着用。",
+return card("全部完成","API 密钥申请完成","你现已持有 <b>"+p.name+"</b> 的自己的 密钥 了。以后换工具、换模型，这个 API 密钥都能接着用。",
 art("key")+
 '<div class="safe">'+
-"<div><b>接下来玩什么</b>入门路线里抄一套配置，或者去内置插件清单逛逛，一次只装一个。</div>"+
-"<div><b>记住底线</b>它要删文件、要账号密码、要全盘权限时，先停下来想想。</div></div>"+
-'<button class="big" type="button" data-go="beginner">进入门路线抄配置</button>'+
-'<button class="ghost" type="button" data-go="home">回到首页</button>');
+"<div><b>接下来玩什么</b>入门路线里抄一套配置，或者查看内置插件清单，一次只装一个。</div>"+
+"<div><b>注意事项</b>当 DSH 拟删除文件、要求账号密码或全盘权限时，应先暂停并确认。</div></div>"+
+'<button class="big" type="button" data-go="beginner">进入入门路线套用配置</button>'+
+'<button class="ghost" type="button" data-go="home">返回首页</button>');
 }
 
 /* ---------- 渲染与导航 ---------- */
 var app=document.getElementById("app"),fill=document.getElementById("fill"),
 track=document.getElementById("track"),backBtn=document.getElementById("backBtn"),
 crumb=document.getElementById("crumb");
-var CRUMB={home:"首页 · 一句话安装",friend:"萌新路线",install:"萌新路线 · 第 1 步",charge:"萌新路线 · 第 2 步",
-startChoice:"萌新路线 · 你想怎么开始",task:"萌新路线 · 第 3 步",plugin:"萌新路线 · 第 4 步",run:"萌新路线 · 第 5 步",grad:"萌新路线 · 结业",
-beginner:"入门路线",pack:"入门路线 · 配置模板",pluginPick:"入门路线 · 挑插件",modelSave:"入门路线 · 省钱",
+var CRUMB={home:"首页 · 指令安装",friend:"新人路线",install:"新人路线 · 第 1 步",charge:"新人路线 · 第 2 步",
+startChoice:"新人路线 · 选择开始方式",task:"新人路线 · 第 3 步",plugin:"新人路线 · 第 4 步",run:"新人路线 · 第 5 步",grad:"新人路线 · 结业",
+beginner:"入门路线",pack:"入门路线 · 配置模板",pluginPick:"入门路线 · 挑插件",modelSave:"入门路线 · 费用控制",
 errorRescue:"入门路线 · 报错自救",advanced:"资深路线",store:"插件清单 · 内置精选",
-apiIntro:"API Key 教程",apiChoose:"API Key 教程 · 怎么选",apiPick:"API Key 教程 · 选一家",api:"API Key 教程",apiDone:"API Key 教程 · 完成"};
+apiIntro:"API 密钥教程",apiChoose:"API 密钥教程 · 怎么选",apiPick:"API 密钥教程 · 选一家",api:"API 密钥教程",apiDone:"API 密钥教程 · 完成"};
 var NAV_OF={home:"home",friend:"friend",install:"friend",charge:"friend",task:"friend",plugin:"friend",run:"friend",grad:"friend",
 startChoice:"friend",beginner:"beginner",pack:"beginner",pluginPick:"beginner",modelSave:"beginner",errorRescue:"beginner",
 apiIntro:"beginner",apiChoose:"beginner",apiPick:"beginner",api:"beginner",apiDone:"beginner",advanced:"advanced",store:"store"};
 var FLOW_PCT={friend:8,install:20,startChoice:30,charge:42,task:56,plugin:72,run:88,grad:100,apiIntro:10,apiPick:20,apiDone:100};
+function renderSteps(){
+ var el=document.getElementById("steps");if(!el)return;
+ var labels=null,cur=-1;
+ var FRIEND=["安装","开始方式","选择任务","安装插件","完成任务"];
+ var FIDX={friend:-1,install:0,startChoice:1,charge:1,task:2,plugin:3,run:4,grad:5};
+ if(S.screen in FIDX){labels=FRIEND;cur=FIDX[S.screen];}
+ else if(S.apiFromFriend&&["apiIntro","apiChoose","apiPick","api","apiDone"].indexOf(S.screen)>=0){labels=FRIEND;cur=1;}
+ else if(S.screen==="api"){labels=["注册","实名认证","充值","创建密钥","填入 DSH","验证","保管"];cur=S.apiStep;}
+ if(!labels){el.hidden=true;el.innerHTML="";return;}
+ el.hidden=false;
+ el.innerHTML=labels.map(function(t,i){
+  var cls=i<cur?"done":(i===cur?"cur":"");
+  return '<span class="step '+cls+'"><i>'+(i<cur?"✓":(i+1))+"</i><span>"+t+"</span></span>";
+ }).join("");
+}
 function render(){
 var html;
 switch(S.screen){
@@ -1175,7 +1320,8 @@ default:html=screenHome();
 }
 app.innerHTML=html;
 crumb.textContent=(S.apiFromFriend&&["apiIntro","apiChoose","apiPick","api","apiDone"].indexOf(S.screen)>=0)
-?"萌新路线 · B 路 先办 Key":(CRUMB[S.screen]||"");
+?"新人路线 · B 路 先申请 API 密钥":(CRUMB[S.screen]||"");
+renderSteps();
 var pct;
 if(S.apiFromFriend&&S.screen==="apiPick")pct=36;
 else if(S.apiFromFriend&&S.screen==="apiIntro")pct=33;
@@ -1191,7 +1337,7 @@ backBtn.disabled=S.history.length===0;
 var nav=(S.apiFromFriend&&["apiIntro","apiChoose","apiPick","api","apiDone"].indexOf(S.screen)>=0)?"friend":(NAV_OF[S.screen]||"home");
 var routes=document.querySelectorAll(".railitem.route");
 for(var i=0;i<routes.length;i++){
-routes[i].classList.toggle("on",routes[i].getAttribute("data-nav")===nav);
+var on=routes[i].getAttribute("data-nav")===nav;routes[i].classList.toggle("on",on);if(on)routes[i].setAttribute("aria-current","page");else routes[i].removeAttribute("aria-current");
 }
 window.scrollTo(0,0);
 var h=app.querySelector("h1");if(h)h.focus({preventScroll:true});
@@ -1222,7 +1368,7 @@ navigator.clipboard.writeText(text).then(done,fallback);
 app.addEventListener("change",function(){updatePickSummary();});
 app.addEventListener("input",function(e){
 if(!e.target)return;
-if(e.target.id==="pkPermCustom")updatePickSummary();
+if(["pkPermCustom","pkName","pkPlugins"].indexOf(e.target.id)>=0)updatePickSummary();
 if(e.target.id==="pkModelSearch")renderModelResults(e.target.value);
 });
 app.addEventListener("keydown",function(e){
@@ -1236,6 +1382,40 @@ addModelTag(hits.length?hits[0].label:q);
 });
 app.addEventListener("click",function(e){
 var t=e.target.closest("button");if(!t)return;
+if(t.hasAttribute("data-sel")){
+ var sibs=app.querySelectorAll("[data-sel]");
+ for(var q=0;q<sibs.length;q++){sibs[q].classList.remove("selected");sibs[q].removeAttribute("aria-pressed");}
+ t.classList.add("selected");t.setAttribute("aria-pressed","true");
+ S.sel={target:t.getAttribute("data-target"),path:t.getAttribute("data-path"),task:t.getAttribute("data-task")};
+ var sg=document.getElementById("selGo");
+ if(sg){sg.textContent=t.getAttribute("data-label")||"已选择，继续";sg.hidden=false;}
+ return;}
+if(t.hasAttribute("data-selgo")){
+ if(!S.sel)return;
+ var preset={};
+ if(S.sel.path){preset.path=S.sel.path;preset.apiFromFriend=S.sel.path==="key";}
+ if(S.sel.task)preset.task=S.sel.task;
+ go(S.sel.target,preset);return;}
+if(t.hasAttribute("data-apifilter")){
+ var fv=t.getAttribute("data-apifilter"),chips=app.querySelectorAll("[data-apifilter]"),shown=0;
+ for(var c=0;c<chips.length;c++)chips[c].classList.toggle("on",chips[c]===t);
+ var provs=app.querySelectorAll(".prov");
+ for(var v=0;v<provs.length;v++){
+  var show=fv==="all"||(" "+provs[v].getAttribute("data-f")+" ").indexOf(" "+fv+" ")>=0;
+  provs[v].hidden=!show;if(show)shown++;
+ }
+ var folds=app.querySelectorAll("details.fold");
+ for(var d=0;d<folds.length;d++)if(folds[d].querySelector(".prov"))folds[d].open=fv!=="all";
+ var cnt=document.getElementById("apiFilterCount");
+ if(cnt)cnt.textContent=fv==="all"?"":"符合 "+shown+" 家";
+ return;}
+if(t.hasAttribute("data-storefilter")){
+ var sv=t.getAttribute("data-storefilter"),schips=app.querySelectorAll("[data-storefilter]");
+ for(var sc2=0;sc2<schips.length;sc2++)schips[sc2].classList.toggle("on",schips[sc2]===t);
+ var grps=app.querySelectorAll("[data-scene-group]");
+ for(var g2=0;g2<grps.length;g2++)
+  grps[g2].hidden=sv!=="全部"&&grps[g2].getAttribute("data-scene-group")!==sv;
+ return;}
 if(t.hasAttribute("data-permcat")){
 var idx=t.getAttribute("data-permcat");
 var panel=document.querySelector('[data-permpanel="'+idx+'"]');
@@ -1276,10 +1456,10 @@ var permCustom=val("pkPermCustom");
 var missing=[];
 if(!name)missing.push("配置包名字");
 if(!plugins)missing.push("插件清单");
-if(!models.length)missing.push("作者用的模型（搜一下点选添加，或输入后回车作自定义）");
-if(!perms.length&&!permCustom)missing.push("权限说明（先选大类再勾至少一项小类，真没有就选「文件」勾「只读你粘贴的文字」）");
+if(!models.length)missing.push("作者用的模型（搜索后点选添加，或输入后回车自定义）");
+if(!perms.length&&!permCustom)missing.push("权限说明（先选择大类再勾选至少一项小类；如无权限，请选择「文件」并勾选「只读你粘贴的文字」）");
 if(missing.length){
-out.innerHTML='<div class="pit"><b>还差必填项：</b>'+esc(missing.join("、"))+'，补上才能生成。</div>';
+out.innerHTML='<div class="pit"><b>尚缺必填项：</b>'+esc(missing.join("、"))+'，补齐后才能生成。</div>';
 return;
 }
 var lines=[""+name,"场景："+val("pkScene"),"插件清单：",plugins];
@@ -1293,8 +1473,8 @@ if(inGroup.length)lines.push("- "+g.group+"："+inGroup.map(function(p){return p
 });
 if(permCustom)lines.push("- 自定义："+permCustom);
 lines.push("安全等级提示："+permHint(perms)+"最终 A/B/C 还要结合维护状态与来源判断。");
-lines.push("模型不绑死：抄配置只抄插件清单和设置，继续用你自己的模型和 Key；如有插件只支持特定模型，请在清单里单独标注并写清原因。");
-lines.push("一键配置：把这份说明发给你的 DSH，让它先列清单和权限、不要改动你现有的模型和 Key，确认后再整套装好。");
+lines.push("模型不绑死：套用配置只抄插件清单和设置，继续用你自己的模型和 密钥；如有插件只支持特定模型，请在清单里单独标注并写清原因。");
+lines.push("一次性配置：将此说明发送给 DSH，请其先列出清单与权限、不改动现有模型与 API 密钥，确认后再整套安装。");
 var text=lines.join("\n");
 out.innerHTML='<div class="outbox">'+esc(text)+"</div>"+
 '<button class="copybtn" type="button" data-copy="'+attr(text)+'" style="padding:13px 20px;margin-bottom:14px">复制发布说明</button>';
