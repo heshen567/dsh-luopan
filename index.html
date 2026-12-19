@@ -411,6 +411,71 @@ h2{font-size:16px}
 .fieldrow{grid-template-columns:1fr;gap:0}
 .plist li{flex-wrap:wrap}
 .plist li .side{margin-left:0;flex:1 1 100%;text-align:left}}
+
+/* 检查更新：只在左导航底部一处，克莱因蓝；绿色仅表示已是最新 */
+.railfoot{margin-top:auto;border-top:1px solid rgba(255,255,255,.14);padding:14px 8px 2px}
+.railfoot .ver{font-size:12.5px;color:var(--rail-dim);line-height:1.6;margin:0 0 9px}
+.railfoot .ver b{color:#fff;font-size:13.5px}
+.updbtn{position:relative;display:block;width:100%;border:1.5px solid var(--primary-bright);background:rgba(47,92,255,.16);
+color:#fff;border-radius:11px;font-weight:900;font-size:14px;padding:10px 12px;min-height:44px}
+.updbtn:hover{background:var(--primary)}
+.updbtn[disabled]{opacity:.55;cursor:default}
+.updbtn .newdot{position:absolute;top:8px;right:10px;width:9px;height:9px;border-radius:50%;background:#ff5c47}
+.updstatus{font-size:12.5px;line-height:1.65;color:var(--rail-dim);margin:9px 0 0}
+.updstatus.ok{color:#4ade80}
+.updstatus.new{color:#9db8ff;font-weight:700}
+.updstatus.err{color:#f2b25c}
+/* 更新详情弹窗：原因、复制指令、版本情况都在弹窗里，外面只留一句状态 */
+.updoverlay{position:fixed;inset:0;background:rgba(4,10,28,.62);z-index:60;display:grid;place-items:center;padding:18px}
+.updmodal{background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);
+width:min(620px,100%);max-height:min(88vh,820px);display:flex;flex-direction:column;overflow:hidden}
+.updmodal-head{padding:20px 56px 0 24px;position:relative}
+.updmodal-head .kicker{margin-bottom:5px}
+.updmodal-head h2{margin:0 0 6px;font-size:21px}
+.updmodal-head .updmeta{color:var(--muted);font-size:13.5px;margin:0;line-height:1.65}
+.updmodal-head .updmeta b{color:var(--ink)}
+.updclose{position:absolute;top:14px;right:14px;width:38px;height:38px;min-height:38px;border:1px solid var(--line);
+background:var(--card);color:var(--muted);border-radius:50%;font-size:17px;font-weight:900;line-height:1;padding:0}
+.updclose:hover{color:var(--ink);border-color:var(--primary)}
+.updnotes{padding:6px 24px 4px;overflow-y:auto;font-size:14.5px;line-height:1.75}
+.updvers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px}
+.updvers>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-width:0}
+.updvers .k{font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.updvers .v{font-size:17px;font-weight:900;line-height:1.45;display:block;word-break:break-all}
+.updvers .s{font-size:12.5px;color:var(--muted);line-height:1.55;display:block;margin-top:2px}
+.updvers .s.ok{color:var(--done);font-weight:700}
+.updvers .s.new{color:var(--link);font-weight:700}
+.updvers .s.err{color:var(--amber);font-weight:700}
+@media(max-width:480px){.updvers{gap:8px}
+.updmodal .updmodal-head{padding:18px 52px 0 18px}.updmodal .updnotes{padding:6px 18px 4px}
+.updmodal .updmodal-foot{padding:14px 18px 18px}}
+.updnotes h4{font-size:15px;margin:14px 0 6px}
+.updnotes p{margin:0 0 9px;color:var(--muted)}
+.updnotes ul{margin:0 0 10px;padding-left:20px;color:var(--muted)}
+.updnotes li{margin-bottom:5px}
+.updnotes b{color:var(--ink)}
+.updmodal-foot{padding:14px 24px 20px;border-top:1px solid var(--line)}
+.updmodal-foot .updhow{font-size:13.5px;color:var(--muted);line-height:1.7;margin:0 0 12px}
+.updmodal-foot .updhow b{color:var(--ink)}
+.updactions{display:flex;gap:10px;flex-wrap:wrap}
+.updnow{flex:1 1 200px;border:none;border-radius:13px;background:var(--primary);color:#fff;
+font-size:15.5px;font-weight:900;padding:13px 18px;min-height:50px}
+.updnow:active{background:var(--primary-d)}
+.updnow[disabled]{opacity:.55;cursor:default}
+.updlater{flex:1 1 150px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+border-radius:13px;font-size:15px;font-weight:700;padding:13px 18px;min-height:50px}
+.updcopied{background:var(--done-bg);border-radius:13px;padding:11px 14px;margin:0 0 12px;
+font-size:14.5px;line-height:1.7}
+.updcopied b{color:var(--done)}
+@media(min-width:901px) and (max-width:1200px){
+.railfoot{padding:12px 2px 2px;text-align:center}
+.railfoot .ver{font-size:11.5px}
+.railfoot .ver b{display:block;font-size:12.5px}
+.updbtn{font-size:12.5px;padding:9px 4px}
+.updstatus{font-size:11.5px}}
+/* 窄窗口导航变顶栏：检查更新整段隐藏，不占首页顶部；只在宽窗口左导航底部出现 */
+@media(max-width:900px){
+.railfoot{display:none}}
 </style>
 </head>
 <body>
@@ -422,6 +487,11 @@ h2{font-size:16px}
     <button class="railitem route" type="button" data-nav="beginner"><span class="dot"></span><span>入门路线<small>套用配置 · 模型自选 · 控制费用</small></span><span class="chev" aria-hidden="true">›</span></button>
     <button class="railitem route" type="button" data-nav="advanced"><span class="dot"></span><span>资深路线<small>发布配置 · 安全评分</small></span><span class="chev" aria-hidden="true">›</span></button>
     <button class="railitem route" type="button" data-nav="store"><span class="dot"></span><span>方案广场<small>插件组合 · 借鉴套用</small></span><span class="chev" aria-hidden="true">›</span></button>
+    <div class="railfoot">
+      <p class="ver">罗盘当前版本 <b data-upd-current>v0.3.2</b></p>
+      <button class="updbtn" type="button" data-check-update>检查更新</button>
+      <p class="updstatus" data-upd-status role="status">尚未检查更新。</p>
+    </div>
   </nav>
   <div class="main">
     <div class="top">
@@ -434,12 +504,44 @@ h2{font-size:16px}
     <p class="foot"><button class="restart" id="restartBtn" type="button">返回首页</button></p>
   </div>
 </div>
+<div class="updoverlay" id="updOverlay" hidden>
+  <div class="updmodal" role="dialog" aria-modal="true" aria-labelledby="updTitle">
+    <div class="updmodal-head">
+      <button class="updclose" type="button" id="updClose" aria-label="关闭">✕</button>
+      <p class="kicker">罗盘 · 检查更新</p>
+      <h2 id="updTitle" tabindex="-1">发现新版本</h2>
+      <p class="updmeta" id="updMeta"></p>
+    </div>
+    <div class="updnotes" id="updNotes"></div>
+    <div class="updmodal-foot">
+      <div class="updcopied" id="updCopied" hidden><b>更新指令已复制。</b>请粘贴到 DSH 并发送，由 DSH 执行更新；更新完成后重启 DSH，再打开左侧菜单「罗盘」确认版本号。</div>
+      <p class="updhow" id="updHow"></p>
+      <div class="updactions">
+        <button class="updnow" type="button" id="updNow">立即更新</button>
+        <button class="updlater" type="button" id="updLater">暂不更新</button>
+      </div>
+    </div>
+  </div>
+</div>
 <script>
 "use strict";
 /* 状态只记在本次打开期间，不存任何东西 */
 var S={screen:"home",pack:null,task:null,provider:null,apiStep:0,history:[],helpOpen:false,path:null,apiFromFriend:false,sel:null,
 schemeIdx:null,schemePreview:false,shareScheme:null,shareForm:null,pluginKey:null};
 
+/* 当前版本：发版时改这一处。检查更新查 GitHub 仓库最新 Release 并与之比对。 */
+var CURRENT_VERSION="v0.3.2";
+var REPO_URL="https://github.com/heshen567/dsh-mengxin-shanglu";
+var UPDATE_API="https://api.github.com/repos/heshen567/dsh-mengxin-shanglu/releases/latest";
+/* 暂不更新的版本号记下来：同版本不再自动弹出，手动点「检查更新」仍可查看 */
+var DISMISS_KEY="luopan-dismissed-update";
+function readDismissed(){try{return window.localStorage.getItem(DISMISS_KEY);}catch(e){return null;}}
+function saveDismissed(tag){try{window.localStorage.setItem(DISMISS_KEY,tag);}catch(e){}}
+var U={state:"idle",latest:null,name:"",notes:"",published:"",dismissedTag:readDismissed(),error:""};
+function updateSay(tag){
+ return "帮我更新这个 DSH 插件到最新版"+(tag?" "+tag:"")+"："+REPO_URL+
+  "。更新完成后请重启 DSH，并告知左侧菜单「罗盘」是否正常打开、当前版本号是多少。";
+}
 var INSTALL_SAY="请安装 DSH 插件「罗盘」：https://github.com/heshen567/dsh-mengxin-shanglu。安装完成后，请告知左侧菜单是否已出现「罗盘」。";
 var INSTALL_CMD="dsh plugin install https://github.com/heshen567/dsh-mengxin-shanglu";
 
@@ -464,7 +566,7 @@ var PLUGINS={
     verify:"新开对话询问插件时，它能给出带准确包名的推荐"},
   browser:{n:"内嵌浏览器 dsh-browser",pkg:"@nono-neko/dsh-browser",repo:"github.com/Nono-neko/dsh-browser",
     cmd:"dsh plugin --profile web add @nono-neko/dsh-browser",
-    d:"在 DSH 内直接打开网页查资料、核对页面内容，由林晓之开发。",
+    d:"在 DSH 内直接打开网页查资料、核对页面内容，由 Nono-neko 开发。",
     who:"经常查资料、需要 DSH 亲自看网页内容的人。",
     perm:"访问网页 · 调用本机 Chromium 浏览器",level:"warn",label:"看权限",
     safe:"能以浏览器身份访问网页，不要在其中登录重要账号；来源只认包名 @nono-neko/dsh-browser，第三方插件代码的权限与本人相同。",
@@ -1692,6 +1794,7 @@ var routes=document.querySelectorAll(".railitem.route");
 for(var i=0;i<routes.length;i++){
 var on=routes[i].getAttribute("data-nav")===nav;routes[i].classList.toggle("on",on);if(on)routes[i].setAttribute("aria-current","page");else routes[i].removeAttribute("aria-current");
 }
+renderUpdate();
 window.scrollTo(0,0);
 var h=app.querySelector("h1");if(h)h.focus({preventScroll:true});
 }
@@ -1893,7 +1996,184 @@ go(target,{apiFromFriend:false});
 }else go(target);
 }
 });
+/* ---------- 检查更新 ---------- */
+function verParts(v){
+ var m=String(v||"").replace(/^v/i,"").split("-")[0].split(".");
+ return m.map(function(x){var n=parseInt(x,10);return isNaN(n)?0:n;});
+}
+function verCmp(a,b){
+ var pa=verParts(a),pb=verParts(b),n=Math.max(pa.length,pb.length);
+ for(var i=0;i<n;i++){var d=(pa[i]||0)-(pb[i]||0);if(d)return d>0?1:-1;}
+ return 0;
+}
+/* 外面只留一句状态；原因、复制指令、版本情况点「检查更新」在弹窗里看 */
+function updStatusHtml(){
+ if(U.state==="checking")return {cls:"",html:"正在检查……"};
+ if(U.state==="latest")return {cls:"ok",html:"✓ 已是最新版本。"};
+ if(U.state==="new")return {cls:"new",html:"发现新版本 <b>"+esc(U.latest)+"</b>。"};
+ if(U.state==="error")return {cls:"err",html:"暂时查不到最新版本。"};
+ return {cls:"",html:"尚未检查更新。"};
+}
+function renderUpdate(){
+ var st=updStatusHtml(),els=document.querySelectorAll("[data-upd-status]"),i;
+ for(i=0;i<els.length;i++){els[i].className="updstatus"+(st.cls?" "+st.cls:"");els[i].innerHTML=st.html;}
+ var btns=document.querySelectorAll("[data-check-update]");
+ for(i=0;i<btns.length;i++){
+  btns[i].disabled=U.state==="checking";
+  btns[i].innerHTML=(U.state==="checking"?"正在检查……":"检查更新")+
+   (U.state==="new"&&U.dismissedTag!==U.latest?'<span class="newdot" aria-hidden="true"></span>':"");
+ }
+ var curs=document.querySelectorAll("[data-upd-current]");
+ for(i=0;i<curs.length;i++)curs[i].textContent=CURRENT_VERSION;
+}
+/* Release 说明完整呈现：标题、条目、段落分条排版，原文转义后只认 **加粗** 与 `代码` */
+function notesHtml(md){
+ var lines=String(md||"").replace(/\r/g,"").split("\n"),out="",inList=false;
+ function inline(t){
+  return esc(t).replace(/\[([^\]]+)\]\([^)]*\)/g,"$1")
+   .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<b>$1</b>");
+ }
+ function closeList(){if(inList){out+="</ul>";inList=false;}}
+ for(var i=0;i<lines.length;i++){
+  var line=lines[i].trim();
+  if(!line){closeList();continue;}
+  var h=line.match(/^#{1,6}\s+(.*)$/);
+  if(h){closeList();out+="<h4>"+inline(h[1])+"</h4>";continue;}
+  var li=line.match(/^(?:[-*+]|\d+[.、)])\s+(.*)$/);
+  if(li){if(!inList){out+="<ul>";inList=true;}out+="<li>"+inline(li[1])+"</li>";continue;}
+  closeList();out+="<p>"+inline(line)+"</p>";
+ }
+ closeList();
+ return out||"<p>本次更新未附详细说明。</p>";
+}
+/* 弹窗统一呈现四种状态：当前版本情况、最新版本情况都在这里，
+   查不到的原因写在括号里，复制更新指令也只放在弹窗里 */
+function updVersHtml(latVal,latSub,latCls){
+ return '<div class="updvers">'+
+  '<div><span class="k">当前版本</span><span class="v">'+esc(CURRENT_VERSION)+'</span>'+
+  '<span class="s">正在使用</span></div>'+
+  '<div><span class="k">最新版本</span><span class="v">'+esc(latVal)+'</span>'+
+  '<span class="s'+(latCls?" "+latCls:"")+'">'+esc(latSub)+'</span></div></div>';
+}
+function renderUpdateModal(){
+ var title,meta,notes,how="",nowText,laterText="关闭",nowDisabled=false,laterHidden=false;
+ var when=U.published?("发布于 "+U.published):"";
+ if(U.state==="checking"){
+  title="正在检查更新";
+  meta="正在查询 GitHub 仓库最新版本……";
+  notes=updVersHtml("查询中……","尚未查到","");
+  nowText="正在检查……";nowDisabled=true;
+ }else if(U.state==="error"){
+  title="暂时查不到最新版本";
+  meta="（"+esc(U.error||"网络不可用或 GitHub 暂不可达")+"，可稍后重试）";
+  notes=updVersHtml("未知","暂时查不到","err")+
+   "<p>当前版本可正常使用。稍后点「检查更新」可重试；也可复制更新指令发给 DSH，由 DSH 检查并更新到最新版。</p>";
+  how="<b>复制更新指令：</b>粘贴到 DSH 并发送，由 DSH 执行更新；更新完成后重启 DSH，再打开左侧菜单「罗盘」确认版本号。";
+  nowText="复制更新指令";
+ }else if(U.state==="latest"){
+  title="已是最新版本";
+  meta="当前版本与最新版本一致，无需更新。";
+  notes=updVersHtml(U.latest||CURRENT_VERSION,"与当前版本相同"+(when?" · "+when:""),"ok")+
+   "<p>之后有新版本时，点「检查更新」即可查看更新内容，并选择是否更新。</p>";
+  nowText="知道了";laterHidden=true;
+ }else{
+  title="发现新版本 "+U.latest;
+  meta=(when?esc(when):"当前版本可以更新到最新版本。")+
+   (U.name&&U.name!==U.latest?"<br>"+esc(U.name):"");
+  notes=updVersHtml(U.latest,"可以更新"+(when?" · "+when:""),"new")+
+   "<h4>本次更新了什么</h4>"+notesHtml(U.notes);
+  how="<b>立即更新：</b>点击后复制更新指令，粘贴到 DSH 并发送，由 DSH 执行更新（罗盘面板内无法直接替换自身，不假装已更新）。"+
+   "<br><b>暂不更新：</b>关闭弹窗并记住选择，同版本不再自动弹出；之后可随时点「检查更新」再看。";
+  nowText="立即更新";laterText="暂不更新";
+ }
+ document.getElementById("updTitle").textContent=title;
+ document.getElementById("updMeta").innerHTML=meta;
+ document.getElementById("updNotes").innerHTML=notes;
+ document.getElementById("updCopied").hidden=true;
+ var howEl=document.getElementById("updHow");
+ howEl.innerHTML=how;howEl.hidden=!how;
+ var now=document.getElementById("updNow"),later=document.getElementById("updLater");
+ now.textContent=nowText;now.disabled=nowDisabled;
+ later.textContent=laterText;later.hidden=laterHidden;
+}
+function openUpdateModal(){
+ renderUpdateModal();
+ document.getElementById("updOverlay").hidden=false;
+ document.getElementById("updTitle").focus({preventScroll:true});
+}
+function closeUpdateModal(){document.getElementById("updOverlay").hidden=true;}
+/* 关闭有新版的弹窗等于暂不更新：记住版本，同版本不再自动弹出；
+   查不到、已最新、正在查时关闭不记任何选择 */
+function dismissUpdateModal(){
+ if(U.state==="new"&&U.latest){U.dismissedTag=U.latest;saveDismissed(U.latest);}
+ closeUpdateModal();renderUpdate();
+}
+function checkUpdate(manual){
+ if(U.state==="checking"){if(manual)openUpdateModal();return;}
+ U.state="checking";renderUpdate();
+ /* 手动点「检查更新」立即开小弹窗，结果回来在弹窗里刷新；
+    打开页面时的静默检查不弹窗（有新版且未选暂不更新时除外） */
+ if(manual)openUpdateModal();
+ var ctrl=("AbortController" in window)?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
+ fetch(UPDATE_API,{headers:{"Accept":"application/vnd.github+json"},signal:ctrl?ctrl.signal:undefined})
+ .then(function(r){
+  if(timer)clearTimeout(timer);
+  if(r.status===403||r.status===429)throw new Error("GitHub 查询次数受限");
+  if(r.status===404)throw new Error("仓库尚未发布 Release");
+  if(!r.ok)throw new Error("GitHub 返回 "+r.status);
+  return r.json();
+ })
+ .then(function(d){
+  U.latest=d.tag_name||"";
+  U.name=d.name||"";
+  U.notes=d.body||"";
+  U.published=d.published_at?String(d.published_at).slice(0,10):"";
+  if(!U.latest)throw new Error("未读到版本号");
+  U.state=verCmp(U.latest,CURRENT_VERSION)>0?"new":"latest";
+  renderUpdate();
+  /* 弹窗还开着就在弹窗里刷新结果；用户已关掉则不强行重开，
+     只有未选过暂不更新的新版本才自动弹出 */
+  if(!document.getElementById("updOverlay").hidden)renderUpdateModal();
+  else if(U.state==="new"&&U.dismissedTag!==U.latest)openUpdateModal();
+ })
+ .catch(function(e){
+  if(timer)clearTimeout(timer);
+  U.state="error";
+  /* 只显示中文提示，原始错误不露给用户 */
+  var known=["GitHub 查询次数受限","仓库尚未发布 Release","未读到版本号"];
+  U.error=(e&&e.name==="AbortError")?"查询超时":
+   (e&&known.indexOf(e.message)>=0)?e.message:
+   (e&&/^GitHub 返回 \d+$/.test(e.message||""))?e.message:"网络不可用或 GitHub 暂不可达";
+  U.latest="";U.name="";U.notes="";U.published="";
+  renderUpdate();
+  if(!document.getElementById("updOverlay").hidden)renderUpdateModal();
+ });
+}
+document.addEventListener("click",function(e){
+ var t=e.target.closest("button");
+ if(!t)return;
+ if(t.hasAttribute("data-check-update")){checkUpdate(true);return;}
+ if(t.id==="updNow"){
+  /* 有新版是「立即更新」、查不到是「复制更新指令」，都复制指令发给 DSH；
+     已最新是「知道了」，直接关闭 */
+  if(U.state==="latest"){closeUpdateModal();return;}
+  copyText(updateSay(U.state==="new"?U.latest:""),t);
+  document.getElementById("updCopied").hidden=false;
+  return;
+ }
+ if(t.id==="updLater"||t.id==="updClose"){dismissUpdateModal();return;}
+});
+document.getElementById("updOverlay").addEventListener("click",function(e){
+ if(e.target===this)dismissUpdateModal();
+});
+document.addEventListener("keydown",function(e){
+ var ov=document.getElementById("updOverlay");
+ if(e.key==="Escape"&&!ov.hidden)dismissUpdateModal();
+});
 render();
+checkUpdate(false);
+
 </script>
 </body>
 </html>
