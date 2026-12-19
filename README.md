@@ -2,7 +2,25 @@
 
 给 DeepSeek Harness（DSH）的分层导航插件：萌新 / 入门 / 资深三条路线，一步一张卡，陪你走完。
 
-当前版本：**v0.1**（原型版，插件面板形态演示；真实插件包结构待对接 DSH 插槽后发布）
+当前版本：**v0.2.0**（真插件包：左侧菜单入口 + 面板；面板内容为 v0.1 原型页面）
+
+仓库：https://github.com/heshen567/dsh-mengxin-shanglu
+
+## 一句话安装
+
+对你的 DSH 说一句话，让它自己装：
+
+> 帮我安装这个 DSH 插件：https://github.com/heshen567/dsh-mengxin-shanglu
+
+或者用命令安装（把仓库地址换成你的 fork 也可以）：
+
+```sh
+dsh plugin --profile web add https://github.com/heshen567/dsh-mengxin-shanglu
+```
+
+装好后重启 DSH（或硬刷新页面），左侧菜单栏会多出一行「萌新上路」，点开就是卡片面板。
+
+> 说明：上面命令的最终形式以 DSH 当前版本的插件安装方式为准；一句话让 DSH 自己装是最省事的，装不上它会告诉你卡在哪。
 
 ## 它解决什么
 
@@ -21,19 +39,27 @@
 
 每家统一卡片：官方入口 → 注册 → 实名 → 小额充值 → 创建 Key → 填进 DSH 选模型 → 验证 → 保管。带推荐模型（便宜档 / 强力档 / 免费档）和常见坑。只给官方入口，不推第三方中转。
 
-## 设计原则
+## 插件包结构
 
-- 一步一张卡，少字多图，术语换成人话
-- 入口问行为不问水平
-- 插件清单内置，不把萌新往 GitHub 推
-- 配置与模型解绑，抄作业不动你的 Key
-- 安装是一句话：让你的 DSH 自己把插件下好装好，左侧菜单多一行入口
+```
+dsh-mengxin-shanglu/
+├─ package.json        清单：包名、版本、DSH bundle 与 client 声明
+├─ cordis.patch.yml    往 Loader 插入本插件
+├─ index.js            Host 半身（空 apply，本插件只有界面）
+├─ client.js           Client 半身：左侧菜单入口 + 面板（原型页面 iframe 渲染）
+├─ locale/zh.json      中文文案
+├─ locale/en.json      英文文案
+└─ icon.svg            路标图标
+```
 
-## v0.1 说明
+兼容 DSH `>=0.2.0`。只依赖 react，不引用 Harness 内部组件包。
 
-- `index.html`：插件面板原型，浏览器直接打开即可体验完整卡片流程
-- `方案.md`：一页纸方案
-- 待办：对接 DSH `sidebar.panellist` 插槽做成真插件包、配置模板插件清单换真实数据、商店嵌套待授权
+## 待办
+
+- 在真实 DSH 里实装验证（左侧入口、面板滚动、明暗主题）
+- 配置模板插件清单换真实数据
+- 插件商店嵌套待授权（现为内置精选清单）
+- 面板从 iframe 原型逐步改为原生组件
 
 ## 许可
 
