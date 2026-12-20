@@ -32,11 +32,11 @@
     "README.md"
   ],
   "license": "MIT",
-  "name": "dsh-mengxin-shanglu",
+  "name": "dsh-luopan",
   "repository": {
     "type": "git",
-    "url": "https://github.com/heshen567/dsh-mengxin-shanglu"
+    "url": "https://github.com/heshen567/dsh-luopan"
   },
   "type": "module",
-  "version": "0.3.4"
+  "version": "0.4.0"
 }
