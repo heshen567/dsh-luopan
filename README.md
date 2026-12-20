@@ -2,7 +2,7 @@
 
 给 DeepSeek Harness（DSH）的分层导航插件：新人 / 入门 / 资深三条路线，一步一张卡，陪你走完。
 
-当前版本：**v0.3.3**（仓库改名 dsh-luopan，链接同步）
+当前版本：**v0.3.4**（检查更新改读仓库版本文件，不再受接口限流；文案润色）
 
 仓库：https://github.com/heshen567/dsh-luopan
 
