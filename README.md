@@ -2,20 +2,20 @@
 
 给 DeepSeek Harness（DSH）的分层导航插件：新人 / 入门 / 资深三条路线，一步一张卡，陪你走完。
 
-当前版本：**v0.3.2**（检查更新、作者署名修正）
+当前版本：**v0.3.3**（仓库改名 dsh-luopan，链接同步）
 
-仓库：https://github.com/heshen567/dsh-mengxin-shanglu
+仓库：https://github.com/heshen567/dsh-luopan
 
 ## 一句话安装
 
 对你的 DSH 说一句话，让它自己装：
 
-> 帮我安装这个 DSH 插件：https://github.com/heshen567/dsh-mengxin-shanglu
+> 帮我安装这个 DSH 插件：https://github.com/heshen567/dsh-luopan
 
 或者用命令安装（把仓库地址换成你的 fork 也可以）：
 
 ```sh
-dsh plugin --profile web add https://github.com/heshen567/dsh-mengxin-shanglu
+dsh plugin --profile web add https://github.com/heshen567/dsh-luopan
 ```
 
 装好后重启 DSH（或硬刷新页面），左侧菜单栏会多出一行「罗盘」，点开就是卡片面板。
@@ -42,7 +42,7 @@ dsh plugin --profile web add https://github.com/heshen567/dsh-mengxin-shanglu
 ## 插件包结构
 
 ```
-dsh-mengxin-shanglu/
+dsh-luopan/
 ├─ package.json        清单：包名、版本、DSH bundle 与 client 声明
 ├─ cordis.patch.yml    往 Loader 插入本插件
 ├─ index.js            Host 半身（空 apply，本插件只有界面）
