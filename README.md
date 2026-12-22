@@ -2,7 +2,7 @@
 
 给 DeepSeek Harness（DSH）的分层导航插件：新人 / 入门 / 资深三条路线，一步一张卡，陪你走完。
 
-当前版本：**v0.4.0**（包名改为 dsh-luopan；新增提示词教学；阶段整页主题渐变）
+当前版本：**v0.4.2**
 
 仓库：https://github.com/heshen567/dsh-luopan
 
@@ -10,17 +10,9 @@
 
 对你的 DSH 说一句话，让它自己装：
 
-> 帮我安装这个 DSH 插件：https://github.com/heshen567/dsh-luopan
+> 帮我装 DSH 插件「罗盘」v0.4.2，包名 dsh-luopan@0.4.2。装到你当前运行的 profile 里，不要装错。装完重启，确认左侧菜单出现「罗盘」。
 
-或者用命令安装（把仓库地址换成你的 fork 也可以）：
-
-```sh
-dsh plugin --profile web add https://github.com/heshen567/dsh-luopan
-```
-
-装好后重启 DSH（或硬刷新页面），左侧菜单栏会多出一行「罗盘」，点开就是卡片面板。
-
-> 说明：上面命令的最终形式以 DSH 当前版本的插件安装方式为准；一句话让 DSH 自己装是最省事的，装不上它会告诉你卡在哪。
+装好后重启 DSH，左侧菜单栏会多出一行「罗盘」，点开就是卡片面板。
 
 ## 它解决什么
 
